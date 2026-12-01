@@ -9,6 +9,7 @@ import {
   PLAN_PRICE_FROM_CENTS,
   formatBRL,
   lowestAvailablePriceCents,
+  perDayNote,
   planCta,
   purchaseReassurance,
 } from "@/lib/data/plans";
@@ -58,6 +59,30 @@ describe("formatBRL", () => {
 
     // ASSERT
     expect(text.replace(/\s/g, " ")).toBe("R$ 1.234");
+  });
+});
+
+describe("perDayNote", () => {
+  it("should round a monthly price up to the next whole real a day", () => {
+    // ARRANGE
+    const monthly = [9900, 49900, 119900];
+
+    // ACT
+    const notes = monthly.map((cents) => perDayNote(cents).replace(/\s/g, " "));
+
+    // ASSERT
+    expect(notes).toEqual(["menos de R$ 4 por dia", "menos de R$ 17 por dia", "menos de R$ 40 por dia"]);
+  });
+
+  it("should state the exact amount when the month splits into whole reais", () => {
+    // ARRANGE
+    const monthly = 90000;
+
+    // ACT
+    const note = perDayNote(monthly).replace(/\s/g, " ");
+
+    // ASSERT
+    expect(note).toBe("R$ 30 por dia");
   });
 });
 
@@ -175,12 +200,38 @@ describe("PLANS", () => {
     expect(available).toEqual(["essencial"]);
   });
 
+  it("should price the plans at R$ 99, R$ 499 and from R$ 1.199 a month", () => {
+    // ARRANGE
+    const plans = PLANS;
+
+    // ACT
+    const prices = plans.map((p) => [p.id, p.price.monthlyCents, p.price.from]);
+
+    // ASSERT
+    expect(prices).toEqual([
+      ["essencial", 9900, false],
+      ["completo", 49900, false],
+      ["signature", 119900, true],
+    ]);
+  });
+
+  it("should not sell a larger team for less than the Completo itself", () => {
+    // ARRANGE
+    const completo = planById("completo");
+
+    // ACT
+    const notes = completo.price.notes;
+
+    // ASSERT
+    expect(notes).toEqual(["até 5 profissionais"]);
+  });
+
   it("should keep the old plan names and prices out of the plan data", () => {
     // ARRANGE
     const text = JSON.stringify(PLANS);
 
     // ACT
-    const leftovers = ["Corte", "Premium", "VIP", "9890", "34990"].filter((s) => text.includes(s));
+    const leftovers = ["Corte", "Premium", "VIP", "9890", "34990", "22900", "32900", "99000"].filter((s) => text.includes(s));
 
     // ASSERT
     expect(leftovers).toEqual([]);

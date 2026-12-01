@@ -14,7 +14,7 @@ import { ctaClick } from "@/lib/analytics/events";
 import { track } from "@/lib/analytics/track";
 import { SITE } from "@/lib/site";
 import { COMING_SOON_LABEL } from "@/lib/content/shared";
-import { PLANS, PLAN_CTA_PLACEMENT, formatBRL, planCta, type Plan } from "@/lib/data/plans";
+import { PLANS, PLAN_CTA_PLACEMENT, formatBRL, perDayNote, planCta, type Plan } from "@/lib/data/plans";
 
 // #planos — the three plans (change xiax-lp-v4-xchair). Client island only for the click
 // tracking; names, prices and features SSR in the HTML and are indexable. Essencial is the one
@@ -58,7 +58,10 @@ function PlanPriceBlock({ plan }: { plan: Plan }) {
           <span className="pb-1 font-mono text-label uppercase tracking-label text-ink-subtle">/mês</span>
         </span>
       </p>
-      <ul className="mt-2 min-h-[3.24em] text-body text-ink-subtle">
+      {/* The price told as a day (owner, 2026-12-01: "trabalhe a psicologia de percepção"); the
+          row is reserved for three lines, so the functions start level on every card. */}
+      <ul className="mt-2 min-h-[4.86em] text-body text-ink-subtle">
+        <li className="font-medium text-accent">{perDayNote(plan.price.monthlyCents)}</li>
         {plan.price.notes.map((note) => (
           <li key={note}>{note}</li>
         ))}

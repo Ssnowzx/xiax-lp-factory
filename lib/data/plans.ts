@@ -9,8 +9,10 @@
  * Golden rule (owner's prompt): the page only promises what the system already does. Features of
  * the coming-soon plans are shown under their "Em breve" badge, never as included today.
  *
- * Prices are a hypothesis the owner is still validating with barbershop owners [CONFIRMAR].
- * Annual billing exists only for Essencial, so there is no monthly/annual toggle.
+ * Prices (owner, 2026-12-01): R$ 99, R$ 499 and from R$ 1.199. Whole reais ending in 9, no cents: the
+ * left digit stays under the next hundred (499 reads "quatrocentos e pouco", 500 would not), and a
+ * price without ",90" reads shorter, so smaller, and less like retail. Annual billing exists only for
+ * Essencial, so there is no monthly/annual toggle.
  */
 import type { CtaPlacement } from "@/lib/analytics/events";
 import type { WhatsAppContent } from "@/lib/content/types";
@@ -71,6 +73,21 @@ export function formatBRL(cents: number): string {
   return cents % 100 === 0 ? BRL_WHOLE.format(cents / 100) : BRL_CENTS.format(cents / 100);
 }
 
+/** Days a month is split into for the per-day price; a real month is longer, so the note stays true. */
+const DAYS_PER_MONTH = 30;
+
+/**
+ * The monthly price told as a day of the salon or barbershop (the "pennies a day" frame): the
+ * amount a day rounded up to whole reais, or the exact amount when it splits evenly.
+ * @param monthlyCents - the monthly price, in BRL cents
+ * @returns "menos de R$ 17 por dia", or "R$ 30 por dia" when exact
+ */
+export function perDayNote(monthlyCents: number): string {
+  const perDayCents = monthlyCents / DAYS_PER_MONTH;
+  if (perDayCents % 100 === 0) return `${formatBRL(perDayCents)} por dia`;
+  return `menos de ${formatBRL(Math.ceil(perDayCents / 100) * 100)} por dia`;
+}
+
 const ESSENCIAL: Plan = {
   id: "essencial",
   icon: "/icons/plans/essencial.webp",
@@ -90,9 +107,10 @@ const COMPLETO: Plan = {
   name: "Completo",
   status: "soon",
   price: {
-    monthlyCents: 22900,
+    monthlyCents: 49900,
     from: false,
-    notes: ["até 5 profissionais", `${formatBRL(32900)}/mês de 6 a 10`],
+    // The old "R$ 329/mês de 6 a 10" line would sell a larger team for less than the plan itself.
+    notes: ["até 5 profissionais"],
   },
   includesPrevious: true,
 };
@@ -103,7 +121,7 @@ const SIGNATURE: Plan = {
   name: "Signature",
   status: "soon",
   price: {
-    monthlyCents: 99000,
+    monthlyCents: 119900,
     from: true,
     notes: ["por unidade", "sob consulta"],
   },
