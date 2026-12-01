@@ -8,7 +8,7 @@ Landing pages nível estúdio para a **Xiax** — **nascidas animadas**
 | Endereço | Para quem | Tema | Conteúdo |
 |---|---|---|---|
 | `/` | barbearia | escuro (Anton, latão, couro) | `lib/content/barbershop.ts` |
-| `/salao` | salão de beleza | Porcelana (marfim, terracota, Fraunces) | `lib/content/salon.ts` |
+| `/salao` | salão de beleza | Porcelana (pérola e vinho, com topo, galeria, planos e fechamento em ameixa; Fraunces) | `lib/content/salon.ts` |
 
 As duas usam as mesmas seções (`components/sections/`), montadas por `components/landing/landing-page.tsx` na
 ordem que o conteúdo dá. Cada página é a sua própria raiz (`app/(barbershop)/` e `app/(salon)/`), com fontes, tema,
