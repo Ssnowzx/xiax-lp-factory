@@ -46,9 +46,9 @@ export function ListaDeEspera({ content }: { content: WaitlistContent }) {
               sizes="(min-width: 768px) 380px, 75vw"
               className="w-[78%] max-w-[24rem]"
             />
-            <WhatsAppBubble message={content.message} className="-mt-16 ml-auto w-[78%] max-w-[24rem] sm:-mt-24" />
+            <WhatsAppBubble message={content.message} className="-mt-4 ml-auto w-[78%] max-w-[24rem] sm:-mt-24" />
           </div>
-          <p className="mt-4 font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+          <p className="mt-4 fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
             {SCREENS_NOTE}
           </p>
         </Reveal>

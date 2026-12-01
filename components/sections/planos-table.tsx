@@ -172,7 +172,7 @@ function PlanCard({ plan, card, featured, flagLabel, page, messages, prevName }:
 
 export function PlanosTable({ content, page, messages }: { content: PlansContent; page: PageId; messages: PlanMessages }) {
   return (
-    <Reveal group className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:items-start">
+    <Reveal group className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:items-start lg:gap-5">
       {PLANS.map((plan, i) => (
         <PlanCard
           key={plan.id}
