@@ -83,7 +83,7 @@ export function Modelos({ content }: { content: ShowcaseContent }) {
         </div>
       </Reveal>
 
-      <p className="mt-8 text-center font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+      <p className="mt-8 text-center fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
         {SCREENS_NOTE}
       </p>
     </Section>

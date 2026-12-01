@@ -38,7 +38,7 @@ export function Numeros({ content }: { content: NumbersContent }) {
         </ul>
       </Reveal>
 
-      <p className="mt-12 font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+      <p className="mt-12 fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
         {content.source.before}{" "}
         <a
           href={content.source.href}

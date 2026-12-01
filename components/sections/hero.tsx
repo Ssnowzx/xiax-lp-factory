@@ -80,7 +80,7 @@ export function Hero({ content, page, greeting }: { content: HeroContent; page: 
             padding lateral). Caixa reservada por aspect-ratio → CLS 0. */}
         <Reveal className="order-1 mt-8 md:order-none md:col-span-6 md:-mr-gutter md:mt-0 lg:col-span-7">
           {"photo" in content ? <HeroPhotoMedia content={content} /> : <HeroScreensMedia content={content} />}
-          <p className="mt-4 text-right font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+          <p className="mt-4 text-right fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
             {SCREENS_NOTE}
           </p>
         </Reveal>

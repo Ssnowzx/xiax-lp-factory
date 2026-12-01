@@ -62,7 +62,7 @@ export function Depoimentos() {
                   aria-hidden="true"
                   className="size-10 shrink-0 rounded-pill border border-dashed border-line"
                 />
-                <p className="font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+                <p className="fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
                   [Depoimento pendente — nome, barbearia, cidade]
                 </p>
               </div>
@@ -71,7 +71,7 @@ export function Depoimentos() {
         ))}
       </ul>
 
-      <p className="mt-6 font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+      <p className="mt-6 fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
         Placeholder da página de teste — depoimentos, logos e números reais entram antes de
         publicar. Nada aqui é inventado.
       </p>

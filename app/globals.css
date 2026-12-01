@@ -313,6 +313,48 @@ html.anim-ready .overflow-hidden[data-state="open"] {
   letter-spacing: 0.01em;
   text-transform: none;
 }
+/* Footnotes and the "screens are real" notes are sentences: sentence case in the text face. */
+[data-theme="porcelain"] .fine-print {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Steps (change xiax-lp-v7-salon-night, design D7). Owner, 2026-12-01: the boxed cards and the
+   big sans sentence read heavy. On the salon the app screen stands on the page in its own frame,
+   with no card around it, and the sentence takes the title serif at reading size. The thread only
+   runs across the row of steps: stacked, it would cross the sentences, which have no card behind. */
+[data-theme="porcelain"] .step-stage {
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+[data-theme="porcelain"] .step-stage [data-depth-sheen] {
+  display: none;
+}
+[data-theme="porcelain"] .step-stage [data-step-in] {
+  border-radius: var(--radius-media);
+  box-shadow: var(--shadow-e3);
+}
+[data-theme="porcelain"] .step-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.25rem, 1.5vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+[data-theme="porcelain"] .step-medallion {
+  background-color: rgb(var(--surface));
+  box-shadow: none;
+  font-style: italic;
+}
+@media (max-width: 1023px) {
+  [data-theme="porcelain"] #como-funciona [data-step-thread] {
+    display: none;
+  }
+}
 [data-theme="porcelain"] .faq-question {
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.25rem;

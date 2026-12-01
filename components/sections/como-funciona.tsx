@@ -20,23 +20,25 @@ import { SWEEP_TOOLS } from "@/lib/motion/sweep-tool";
 // xiax-lp-v5-salon (design D7): the content names the line's tool (`sweepTool`: the razor here,
 // the round brush on the salon page); `data-sweep-tool` hands it to the stage, which fetches
 // only that tool's model and still.
+// xiax-lp-v7-salon-night (design D7): `step-*` and `fine-print` are hooks for the salon's open steps
+// and sentence-case notes; they change nothing on the dark theme.
 
 function StepCard({ step, n }: { step: StepContent; n: number }) {
   return (
     <li className="reveal-item relative flex flex-col">
-      <span className="relative z-rail flex size-12 items-center justify-center rounded-full border border-accent/60 bg-surface-raised font-display text-title leading-none text-accent shadow-e2 tabular-nums">
+      <span className="step-medallion relative z-rail flex size-12 items-center justify-center rounded-full border border-accent/60 bg-surface-raised font-display text-title leading-none text-accent shadow-e2 tabular-nums">
         {n}
       </span>
       <div data-depth-card className="mt-5 flex-1">
         <div
           data-depth-stage
-          className="flex h-full flex-col gap-5 rounded-surface border border-line bg-surface-raised p-4 shadow-e2 md:flex-row md:items-center md:gap-8 md:p-5 lg:flex-col lg:items-stretch lg:gap-5"
+          className="step-stage flex h-full flex-col gap-5 rounded-surface border border-line bg-surface-raised p-4 shadow-e2 md:flex-row md:items-center md:gap-8 md:p-5 lg:flex-col lg:items-stretch lg:gap-5"
         >
           {/* Tablet: the screen beside the text, so a cut is never squeezed to a third column. */}
           <div data-depth-pass className="md:w-[46%] md:shrink-0 lg:w-full">
             <StepVisual spec={step.visual} />
           </div>
-          <h3 className="text-title text-ink">
+          <h3 className="step-title text-title text-ink">
             {step.lead}
             <span className="text-ink-muted">{step.rest}</span>
           </h3>
@@ -80,7 +82,7 @@ export function ComoFunciona({ content }: { content: StepsContent }) {
         </ol>
       </Reveal>
 
-      <p className="mt-10 font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+      <p className="mt-10 fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
         {content.footnote}
       </p>
 

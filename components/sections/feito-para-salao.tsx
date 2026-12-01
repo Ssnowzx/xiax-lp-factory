@@ -11,7 +11,8 @@ import { SALON_FEATURES } from "@/lib/content/salon-features";
 // "Em breve" badge and never an app screen; the note under the list says which plan brings them
 // and what the Essencial does today. `data-feature-status` is what qa/v5-coming-soon.mjs checks.
 // v7 (xiax-lp-v7-salon-night): laid out as a salon's service menu — the name, a dotted leader and,
-// where the price would be, the state — instead of ten identical cards.
+// where the price would be, the state — instead of ten identical cards. On a phone the state goes
+// under the name and the leader is dropped, so a long name is not squeezed beside it.
 
 /** Shown on a feature that already works in the app. */
 const AVAILABLE_LABEL = "Já funciona no app";
@@ -30,9 +31,9 @@ function FeatureEntry({ id }: { id: SalonFeatureId }) {
   const feature = SALON_FEATURES[id];
   return (
     <li className="reveal-item border-b border-line py-5" data-feature={id} data-feature-status={feature.status}>
-      <div className="flex items-end gap-3">
+      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-end sm:gap-3">
         <h3 className="font-display text-title type-display text-ink">{feature.title}</h3>
-        <span aria-hidden="true" className="mb-[0.5em] min-w-6 flex-1 border-b-2 border-dotted border-line-strong/60" />
+        <span aria-hidden="true" className="mb-[0.5em] hidden min-w-6 flex-1 border-b-2 border-dotted border-line-strong/60 sm:block" />
         <span className="shrink-0 pb-[0.15em]">
           <FeatureStatus id={id} />
         </span>

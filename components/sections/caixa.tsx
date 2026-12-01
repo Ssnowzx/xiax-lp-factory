@@ -36,7 +36,7 @@ export function Caixa({ content }: { content: CashContent }) {
 
         <Reveal className="md:col-span-7">
           <BrowserFrame screen={content.screen} sizes="(min-width: 1024px) 680px, (min-width: 768px) 56vw, 86vw" />
-          <p className="mt-4 text-right font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
+          <p className="mt-4 text-right fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
             {SCREENS_NOTE}
           </p>
         </Reveal>

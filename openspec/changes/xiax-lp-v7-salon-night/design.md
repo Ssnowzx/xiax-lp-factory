@@ -41,6 +41,23 @@ dia"); se a divisão dá reais inteiros, diz o valor exato. Como um mês real te
 continua verdadeira. A linha fica acima das notas, no acento, e a área das notas reserva três linhas para as funções
 começarem na mesma altura nos três cards.
 
+### D7. Passos abertos e notas em caixa normal
+Dono, 2026-12-01, depois do primeiro ar: "achando meio feio esses cards e fonte". No salão, os passos perdem a caixa em
+volta: a tela do app fica na página com moldura própria (`--radius-media`, sombra e3), a frase vai para a Fraunces em
+tamanho de leitura e os números para o itálico. Empilhado (abaixo de 1024 px), o fio entre os passos some: sem caixa
+atrás, ele cortaria as frases. As notas de rodapé e "Telas reais do Xchair · dados de exemplo" (classe `fine-print`)
+deixam a caixa-alta espaçada. Tudo por classes-gancho (`step-*`, `fine-print`) sem efeito no tema escuro.
+
+A captura do dono mostrava os cartões escuros. Não é a página: o cartão `#F2E8E5` aparecia `#433B39` e o vinho
+`#8B2A47` aparecia `#E994AD`, a troca de cores de uma extensão de modo escuro do Safari. No WebKit puro os cartões
+saem claros.
+
+### D8. Respiro no celular (as duas páginas)
+Abaixo de 1024 px, os cards de plano ficam a 48 px um do outro (eram 20 px, e o selo do card de baixo encostava no de
+cima). Abaixo de 640 px, o balão do WhatsApp da lista de espera sobe só 16 px sobre o painel (eram 64 px e cobriam o
+botão "Oferecer a vaga"). No cardápio do salão, o estado desce para baixo do nome e o pontilhado some. No
+computador, a barbearia continua igual pixel a pixel.
+
 ## Risks / Trade-offs
 
 - [Recursos já feitos no app ainda aparecem "Em breve"] → vários estão "aguardando revisão do dono" no roadmap do app;

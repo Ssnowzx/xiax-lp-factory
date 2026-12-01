@@ -26,3 +26,11 @@
 - [x] 4.2 Build + `next start`: fotos de `/salao` a 390, 1024 e 1440 px, com e sem movimento; nenhum erro no console
 - [x] 4.3 `/` igual pixel a pixel até a seção de planos (antes × depois)
 - [x] 4.4 `qa/v5-coming-soon.mjs`, `qa/v5-terms.mjs`, `qa/v5-sharpness.mjs /salao`; foto do topo servida a ≥ 2x
+
+## 5. Passos e celular (retorno do dono)
+
+- [x] 5.1 Passos do salão sem caixa, frase em Fraunces, números em itálico; fio só na fileira
+- [x] 5.2 Notas de rodapé e de telas em caixa normal no salão (`fine-print`)
+- [x] 5.3 Celular: 48 px entre planos, balão da lista de espera fora do botão, estado do cardápio sob o nome
+- [x] 5.4 Barbearia a 1440 px igual à produção com as imagens escondidas; `npm test`, `tsc`, coming-soon e termos verdes
+
