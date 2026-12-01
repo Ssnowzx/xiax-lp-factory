@@ -162,4 +162,17 @@ describe("barbershop content", () => {
     // ASSERT
     expect(pointsToPanel).toBe(true);
   });
+
+  it("should stay on its own dark theme, with no night sections and the computer window in the hero", () => {
+    // ARRANGE
+    const { night, hero } = BARBERSHOP;
+
+    // ACT
+    const desktopScreen = "desktopScreen" in hero ? hero.desktopScreen.src : null;
+
+    // ASSERT
+    expect(night).toBeUndefined();
+    expect(desktopScreen).toBe("/screens/day-agenda.webp");
+  });
 });
+

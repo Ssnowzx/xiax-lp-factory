@@ -39,18 +39,40 @@ const SECTIONS: Record<SectionKey, (content: PageContent) => ReactNode> = {
   final: (c) => <Final content={c.final} page={c.page} greeting={c.whatsapp.greeting} />,
 };
 
+/**
+ * Puts its children on the night palette (change xiax-lp-v7-salon-night): a `display: contents`
+ * wrapper, so it adds no box and only swaps the colour tokens (styles/tokens.css,
+ * `porcelain-night`). Without `night` it renders the children as they are.
+ */
+function Tone({ night, children }: { night: boolean; children: ReactNode }) {
+  if (!night) return <>{children}</>;
+  return (
+    <div data-theme="porcelain-night" className="contents">
+      {children}
+    </div>
+  );
+}
+
 export function LandingPage({ content }: { content: PageContent }) {
+  const nightSections = new Set(content.night?.sections);
+  const nightChrome = content.night?.chrome ?? false;
   return (
     <>
       <SkipLink />
-      <Header />
+      <Tone night={nightChrome}>
+        <Header />
+      </Tone>
       <main id="conteudo">
         {content.order.map((key) => (
-          <Fragment key={key}>{SECTIONS[key](content)}</Fragment>
+          <Fragment key={key}>
+            <Tone night={nightSections.has(key)}>{SECTIONS[key](content)}</Tone>
+          </Fragment>
         ))}
       </main>
-      <Footer />
-      <StickyCtaBar page={content.page} greeting={content.whatsapp.greeting} />
+      <Tone night={nightChrome}>
+        <Footer />
+        <StickyCtaBar page={content.page} greeting={content.whatsapp.greeting} />
+      </Tone>
     </>
   );
 }

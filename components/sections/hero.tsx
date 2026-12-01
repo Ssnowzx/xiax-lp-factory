@@ -1,4 +1,6 @@
-import type { HeroContent, PageId } from "@/lib/content/types";
+import Image from "next/image";
+
+import type { HeroContent, PageId, PhotoHeroContent, ScreensHeroContent } from "@/lib/content/types";
 
 import { RichText } from "@/components/landing/rich-text";
 import { Reveal } from "@/components/motion/reveal";
@@ -7,6 +9,7 @@ import { ChkList, Chk } from "@/components/ui/chk";
 import { WhatsAppCta } from "@/components/ui/whatsapp-cta";
 import { IconReminder } from "@/components/ui/icons";
 import { BrowserFrame, PhoneFrame } from "@/components/ui/device-frame";
+import { WhatsAppBubble } from "@/components/ui/whatsapp-bubble";
 import { SCREENS_NOTE, WHATSAPP_CTA_NOTE } from "@/lib/content/shared";
 
 // #hero — job: PROMESSA. RSC: H1 (LCP), sub, checklist e CTA saem no HTML de servidor
@@ -74,37 +77,9 @@ export function Hero({ content, page, greeting }: { content: HeroContent; page: 
         </div>
 
         {/* Mídia col 6–12 — sangra até a borda direita do viewport (`-mr-gutter` come o
-            padding lateral). Caixa reservada por aspect-ratio → CLS 0: the computer window
-            sits top-right, the phone overlaps its lower-left corner. */}
+            padding lateral). Caixa reservada por aspect-ratio → CLS 0. */}
         <Reveal className="order-1 mt-8 md:order-none md:col-span-6 md:-mr-gutter md:mt-0 lg:col-span-7">
-          <div data-hero-media className="relative aspect-[20/19] w-full [contain:layout] md:aspect-[5/4]">
-            {/* v3 depth card: a fine pointer tilts the pair; the phone floats in front. */}
-            <div data-depth-card className="absolute inset-0">
-              <div data-depth-stage className="size-full">
-                <div data-depth="1" className="absolute right-0 top-0 w-[90%] md:w-[88%]">
-                  <BrowserFrame
-                    screen={content.desktopScreen}
-                    sizes="(min-width: 1024px) 760px, (min-width: 768px) 50vw, 90vw"
-                    priority
-                  />
-                </div>
-                <div data-depth="3" className="absolute bottom-0 left-0 w-[38%] md:w-[30%]">
-                  <PhoneFrame
-                    screen={content.phoneScreen}
-                    sizes="(min-width: 1024px) 260px, (min-width: 768px) 15vw, 36vw"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-            {/* v3: where the 3D scissors opens the page — over the panel's top edge, as if
-                about to cut it. Measured by ScissorsStage; zero size, never painted. */}
-            <span
-              data-scissors-anchor
-              aria-hidden="true"
-              className="pointer-events-none absolute right-[24%] top-[-12px] size-px"
-            />
-          </div>
+          {"photo" in content ? <HeroPhotoMedia content={content} /> : <HeroScreensMedia content={content} />}
           <p className="mt-4 text-right font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
             {SCREENS_NOTE}
           </p>
@@ -113,3 +88,77 @@ export function Hero({ content, page, greeting }: { content: HeroContent; page: 
     </section>
   );
 }
+
+/** The barbershop hero: the computer window sits top-right, the phone overlaps its lower-left corner. */
+function HeroScreensMedia({ content }: { content: ScreensHeroContent }) {
+  return (
+    <div data-hero-media className="relative aspect-[20/19] w-full [contain:layout] md:aspect-[5/4]">
+      {/* v3 depth card: a fine pointer tilts the pair; the phone floats in front. */}
+      <div data-depth-card className="absolute inset-0">
+        <div data-depth-stage className="size-full">
+          <div data-depth="1" className="absolute right-0 top-0 w-[90%] md:w-[88%]">
+            <BrowserFrame
+              screen={content.desktopScreen}
+              sizes="(min-width: 1024px) 760px, (min-width: 768px) 50vw, 90vw"
+              priority
+            />
+          </div>
+          <div data-depth="3" className="absolute bottom-0 left-0 w-[38%] md:w-[30%]">
+            <PhoneFrame
+              screen={content.phoneScreen}
+              sizes="(min-width: 1024px) 260px, (min-width: 768px) 15vw, 36vw"
+              priority
+            />
+          </div>
+        </div>
+      </div>
+      {/* v3: where the 3D scissors opens the page — over the panel's top edge, as if about to
+          cut it. Measured by ScissorsStage; zero size, never painted. */}
+      <span data-scissors-anchor aria-hidden="true" className="pointer-events-none absolute right-[24%] top-[-12px] size-px" />
+    </div>
+  );
+}
+
+/**
+ * The salon hero (change xiax-lp-v7-salon-night): a stylist at work in the arch of a salon mirror,
+ * the client's phone in front of it and the WhatsApp reminder she gets at its edge — the client
+ * books and is reminded while nobody in the salon puts the brush down. The outline around the arch
+ * repeats the arch frame of the app's Porcelana photos.
+ */
+function HeroPhotoMedia({ content }: { content: PhotoHeroContent }) {
+  return (
+    <div data-hero-media className="relative aspect-square w-full [contain:layout] md:aspect-[20/19]">
+      <div data-depth-card className="absolute inset-0">
+        <div data-depth-stage className="size-full">
+          <div data-depth="1" className="absolute right-[3%] top-[3%] w-[64%] md:right-[4%] md:w-[62%]">
+            <span aria-hidden="true" className="frame-arch-portrait absolute -inset-3 border border-accent/40" />
+            <Image
+              src={content.photo.src}
+              width={content.photo.width}
+              height={content.photo.height}
+              alt={content.photo.alt}
+              sizes="(min-width: 1024px) 520px, (min-width: 768px) 34vw, 64vw"
+              priority
+              quality={85}
+              className="frame-arch-portrait relative block h-auto w-full shadow-e5"
+            />
+          </div>
+          <div data-depth="3" className="absolute bottom-0 left-[6%] w-[33%] md:left-[4%] md:w-[30%]">
+            <PhoneFrame
+              screen={content.phoneScreen}
+              sizes="(min-width: 1024px) 230px, (min-width: 768px) 15vw, 33vw"
+              priority
+            />
+          </div>
+          {/* On a phone the bubble would cover the stylist's hands; the same reminder opens step 3. */}
+          <div data-depth="2" className="absolute left-0 top-[14%] hidden w-[56%] md:block lg:w-[46%]">
+            <WhatsAppBubble message={content.message} size="sm" />
+          </div>
+        </div>
+      </div>
+      {/* Where the 3D tool opens the page: over the arch's crown. Measured by ScissorsStage. */}
+      <span data-scissors-anchor aria-hidden="true" className="pointer-events-none absolute right-[30%] top-[-12px] size-px" />
+    </div>
+  );
+}
+

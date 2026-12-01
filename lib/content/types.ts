@@ -84,16 +84,39 @@ export interface StatContent {
   prefix?: string;
 }
 
-export interface HeroContent {
+/** A photo served from /public, with its intrinsic size so its box is reserved (CLS 0). */
+export interface PagePhoto {
+  src: string;
+  width: number;
+  height: number;
+  /** pt-BR description of what the photo really shows. */
+  alt: string;
+}
+
+interface HeroCopy {
   kicker: string;
   title: RichText;
   body: string;
   checklist: readonly ChecklistItem[];
-  /** Owner's screen, in the computer window. */
-  desktopScreen: Screen;
-  /** Client's screen, in the phone in front of it. */
+  /** Client's screen, in the phone in front of the main picture. */
   phoneScreen: Screen;
 }
+
+/** The barbershop hero: the owner's panel in a computer window, the phone in front of it. */
+export interface ScreensHeroContent extends HeroCopy {
+  desktopScreen: Screen;
+}
+
+/**
+ * The salon hero (change xiax-lp-v7-salon-night): a salon at work in an arched photo, the client's
+ * phone in front of it and the WhatsApp reminder the client gets, floating at its edge.
+ */
+export interface PhotoHeroContent extends HeroCopy {
+  photo: PagePhoto;
+  message: WhatsAppExample;
+}
+
+export type HeroContent = ScreensHeroContent | PhotoHeroContent;
 
 export interface PainContent {
   stat: StatContent;
@@ -273,10 +296,22 @@ export interface SectionBlocks {
 
 export type SectionKey = keyof SectionBlocks;
 
+/**
+ * The page's night sections (change xiax-lp-v7-salon-night): painted with the `porcelain-night`
+ * tokens, plum with blush, between the light ones. `chrome` puts the header, the footer and the
+ * phone's CTA bar on the night palette too.
+ */
+export interface NightContent {
+  sections: readonly SectionKey[];
+  chrome: boolean;
+}
+
 export interface PageContent extends SectionBlocks {
   page: PageId;
   /** Funnel order of the sections on this page. */
   order: readonly SectionKey[];
+  /** Night sections; a page without them keeps one theme throughout. */
+  night?: NightContent;
   seo: SeoContent;
   whatsapp: WhatsAppContent;
 }

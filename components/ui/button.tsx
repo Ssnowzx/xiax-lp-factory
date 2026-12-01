@@ -6,7 +6,7 @@ import { cn } from "@/lib/ui/cn";
 // Contrato canônico do Design System (XIA-32 §6). Aplicado, não reescrito.
 // Cinco estados: hover · focus-visible · active · disabled · loading (aria-busy).
 const button = cva(
-  "inline-flex items-center justify-center gap-2 rounded-control font-mono uppercase tracking-label " +
+  "btn inline-flex items-center justify-center gap-2 rounded-control font-mono uppercase tracking-label " +
     "transition-[filter,transform] duration-micro ease-standard motion-reduce:transition-none " +
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent " +
     "active:translate-y-px disabled:opacity-50 disabled:pointer-events-none aria-busy:cursor-progress aria-busy:pointer-events-none",

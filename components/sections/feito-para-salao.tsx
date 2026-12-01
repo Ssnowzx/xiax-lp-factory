@@ -2,32 +2,42 @@ import type { SalonFeaturesContent, SalonFeatureId } from "@/lib/content/types";
 
 import { Section } from "@/components/ui/section";
 import { Kicker } from "@/components/ui/kicker";
-import { Badge } from "@/components/ui/badge";
 import { ComingSoon } from "@/components/landing/feature-mention";
 import { Reveal } from "@/components/motion/reveal";
 import { SALON_FEATURES } from "@/lib/content/salon-features";
 
-// #feito-para-salao (salon page only · change xiax-lp-v5-salon · D4): one card per salon feature,
+// #feito-para-salao (salon page only · change xiax-lp-v5-salon · D4): one entry per salon feature,
 // with the pain it solves and its state from the registry. A feature still being built shows the
-// "Em breve" badge and never an app screen; the note under the cards says which plan brings them
+// "Em breve" badge and never an app screen; the note under the list says which plan brings them
 // and what the Essencial does today. `data-feature-status` is what qa/v5-coming-soon.mjs checks.
+// v7 (xiax-lp-v7-salon-night): laid out as a salon's service menu — the name, a dotted leader and,
+// where the price would be, the state — instead of ten identical cards.
 
 /** Shown on a feature that already works in the app. */
 const AVAILABLE_LABEL = "Já funciona no app";
 
-function FeatureCard({ id }: { id: SalonFeatureId }) {
+function FeatureStatus({ id }: { id: SalonFeatureId }) {
+  if (SALON_FEATURES[id].status === "coming") return <ComingSoon />;
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-body font-semibold text-accent">
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+      {AVAILABLE_LABEL}
+    </span>
+  );
+}
+
+function FeatureEntry({ id }: { id: SalonFeatureId }) {
   const feature = SALON_FEATURES[id];
   return (
-    <li
-      className="reveal-item flex flex-col gap-3 rounded-surface border border-line bg-surface-raised p-5 shadow-e2"
-      data-feature={id}
-      data-feature-status={feature.status}
-    >
-      <div>
-        {feature.status === "coming" ? <ComingSoon /> : <Badge tone="line">{AVAILABLE_LABEL}</Badge>}
+    <li className="reveal-item border-b border-line py-5" data-feature={id} data-feature-status={feature.status}>
+      <div className="flex items-end gap-3">
+        <h3 className="font-display text-title type-display text-ink">{feature.title}</h3>
+        <span aria-hidden="true" className="mb-[0.5em] min-w-6 flex-1 border-b-2 border-dotted border-line-strong/60" />
+        <span className="shrink-0 pb-[0.15em]">
+          <FeatureStatus id={id} />
+        </span>
       </div>
-      <h3 className="font-display text-title type-display text-ink">{feature.title}</h3>
-      <p className="text-body text-ink-muted">{feature.pain}</p>
+      <p className="mt-2 max-w-[52ch] text-body text-ink-muted">{feature.pain}</p>
     </li>
   );
 }
@@ -45,9 +55,9 @@ export function FeitoParaSalao({ content }: { content: SalonFeaturesContent }) {
         </Reveal>
         <div className="lg:col-span-8">
           <Reveal group>
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="border-t border-line">
               {content.items.map((id) => (
-                <FeatureCard key={id} id={id} />
+                <FeatureEntry key={id} id={id} />
               ))}
             </ul>
           </Reveal>

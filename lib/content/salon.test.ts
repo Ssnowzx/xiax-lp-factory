@@ -225,4 +225,42 @@ describe("salon content", () => {
     // ASSERT
     expect(pointsToPanel).toBe(true);
   });
+
+  it("should put the hero, gallery, plans and closing call on the night palette, with the page chrome", () => {
+    // ARRANGE — owner, 2026-12-01: the all-ivory page did not hold the eye next to the dark barbershop
+    const expected = { sections: ["hero", "gallery", "plans", "final"], chrome: true };
+
+    // ACT
+    const night = SALON.night;
+
+    // ASSERT
+    expect(night).toEqual(expected);
+  });
+
+  it("should only darken sections the page shows", () => {
+    // ARRANGE
+    const sections = SALON.night?.sections ?? [];
+
+    // ACT
+    const strays = sections.filter((key) => !SALON.order.includes(key));
+
+    // ASSERT
+    expect(strays).toEqual([]);
+  });
+
+  it("should open on a photo of a salon at work, with the client's phone and the WhatsApp reminder", () => {
+    // ARRANGE
+    const { hero } = SALON;
+
+    // ACT
+    const photo = "photo" in hero ? hero.photo : null;
+    const message = "message" in hero ? hero.message : null;
+
+    // ASSERT
+    expect(photo?.src).toMatch(/^\/hero\/.+\.jpg$/);
+    expect(photo?.alt).toMatch(/cabeleireira/i);
+    expect(hero.phoneScreen.src).toBe("/screens/salon-home.webp");
+    expect(message?.parts.map((part) => part.text).join("")).toMatch(/Lembrete/);
+  });
 });
+

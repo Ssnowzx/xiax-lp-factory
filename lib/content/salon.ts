@@ -16,6 +16,8 @@ const GREETING = "Olá! Tenho um salão de beleza e quero conhecer o Xchair.";
 export const SALON: PageContent = {
   page: "salon",
   order: ["hero", "pain", "steps", "numbers", "waitlist", "salonFeatures", "cash", "gallery", "showcase", "plans", "faq", "final"],
+  // Plum with blush between the light sections (owner, 2026-12-01: the all-ivory page read "meio feia").
+  night: { sections: ["hero", "gallery", "plans", "final"], chrome: true },
   seo: {
     path: "/salao",
     title: "Sistema de Agendamento para Salão de Beleza | Xchair",
@@ -43,8 +45,15 @@ export const SALON: PageContent = {
       { text: "Lista de espera que oferece a vaga de quem desmarcou" },
       { text: "Página de agendamento com as fotos do seu salão" },
     ],
-    desktopScreen: SCREENS.salonDayAgenda,
+    // The app's salon stock photo (Unsplash License, credit in public/hero/CREDITS.md), cut to 4:5.
+    photo: {
+      src: "/hero/salon-stylist.jpg",
+      width: 1552,
+      height: 1940,
+      alt: "Cabeleireira sorrindo enquanto faz escova com secador em uma cliente, num salão claro com janelas grandes.",
+    },
     phoneScreen: SCREENS.salonHome,
+    message: SALON_REMINDER_DAY_BEFORE,
   },
 
   pain: {

@@ -2,8 +2,8 @@ import { ImageResponse } from "next/og";
 import { SALON } from "@/lib/content/salon";
 import { SITE } from "@/lib/site";
 
-// Salon share image (change xiax-lp-v5-salon · D8): ivory Porcelana, Fraunces titles with the
-// terracotta italic highlight. The edge runtime reads no CSS vars, so the token colours are inline
+// Salon share image (change xiax-lp-v5-salon · D8): pearl Porcelana (v7 colours), Fraunces titles with the
+// wine italic highlight. The edge runtime reads no CSS vars, so the token colours are inline
 // (styles/tokens.css, [data-theme="porcelain"]); next/og cannot use woff2, so the fonts are the TTFs
 // in assets/fonts/ (OFL, Google Fonts).
 export const runtime = "edge";
@@ -11,11 +11,11 @@ export const alt = SALON.seo.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BASE = "#F6F1EA";
-const INK = "#1C1714";
-const MUTED = "#6E625A";
-const ACCENT = "#7B4A3C";
-const LINE = "#E3D9CC";
+const BASE = "#F5ECE9";
+const INK = "#26171C";
+const MUTED = "#6C5A5F";
+const ACCENT = "#8B2A47";
+const LINE = "#E8DAD6";
 
 const load = (url: URL) => fetch(url).then((res) => res.arrayBuffer());
 

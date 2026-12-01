@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
+import type { Rgb } from "@/lib/ui/contrast";
+
 import { contrastRatio, parseRgbTriplet, themeColors } from "@/lib/ui/contrast";
 
 const TOKENS = readFileSync(new URL("../../styles/tokens.css", import.meta.url), "utf8");
@@ -90,6 +92,15 @@ describe("themeColors", () => {
   });
 });
 
+// Darkest pixel of public/textures/linen-v1.webp, the salon's background (its mean is #F6F1EA).
+const LINEN_DARKEST = { r: 230, g: 224, b: 217 };
+
+/** A colour multiplied by a tint, as `background-blend-mode: multiply` paints the linen. */
+function multiply(colour: Rgb, tint: Rgb | undefined): Rgb {
+  if (!tint) throw new Error("missing tint token");
+  return { r: (colour.r * tint.r) / 255, g: (colour.g * tint.g) / 255, b: (colour.b * tint.b) / 255 };
+}
+
 describe("Porcelana tokens (styles/tokens.css)", () => {
   const porcelain = themeColors(TOKENS, "porcelain");
   const ratioOf = (text: string, background: string) => {
@@ -100,15 +111,14 @@ describe("Porcelana tokens (styles/tokens.css)", () => {
   // `band`: the sand of every other salon section (owner, 2026-10-28: "separar mais os setores")
   const SURFACES = ["base", "surface", "surface-raised", "band"];
 
-  it("should use the app's palette for background, text and accent, with darker body copy", () => {
-    // ARRANGE
+  it("should use the pearl ground, plum ink and wine accent of the salon page", () => {
+    // ARRANGE — owner, 2026-12-01: the ivory and terracotta page read "meio feia" next to the barbershop
     const expected = {
-      base: { r: 246, g: 241, b: 234 },
-      ink: { r: 28, g: 23, b: 20 },
-      // one step darker than the app's #6E625A (owner, 2026-10-28: "textos apagados")
-      "ink-muted": { r: 84, g: 74, b: 67 },
-      accent: { r: 123, g: 74, b: 60 },
-      "accent-ink": { r: 251, g: 247, b: 241 },
+      base: { r: 245, g: 236, b: 233 },
+      ink: { r: 38, g: 23, b: 28 },
+      "ink-muted": { r: 86, g: 69, b: 74 },
+      accent: { r: 139, g: 42, b: 71 },
+      "accent-ink": { r: 252, g: 246, b: 244 },
     };
 
     // ACT
@@ -140,15 +150,13 @@ describe("Porcelana tokens (styles/tokens.css)", () => {
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 
-  // Darkest pixel of public/textures/linen-v1.webp, the salon's background (its mean is --base).
-  const LINEN_DARKEST = { r: 230, g: 224, b: 217 };
-
   it("should keep every text colour at 4.5:1 or more on the linen's darkest weave", () => {
-    // ARRANGE
+    // ARRANGE — the page is the linen multiplied by --page-tint, which turns its ivory into the pearl --base
+    const shade = multiply(LINEN_DARKEST, porcelain["page-tint"]);
     const texts = ["ink", "ink-muted", "ink-subtle", "accent"];
 
     // ACT
-    const failing = texts.filter((text) => contrastRatio(porcelain[text], LINEN_DARKEST) < 4.5);
+    const failing = texts.filter((text) => contrastRatio(porcelain[text], shade) < 4.5);
 
     // ASSERT
     expect(failing).toEqual([]);
@@ -156,8 +164,7 @@ describe("Porcelana tokens (styles/tokens.css)", () => {
 
   it("should keep text at 4.5:1 or more on a band's darkest weave, with the band's own label colour", () => {
     // ARRANGE — a band is the linen multiplied by --band-tint; inside it --ink-subtle is --band-ink-subtle
-    const tint = porcelain["band-tint"];
-    const shade = { r: (LINEN_DARKEST.r * tint.r) / 255, g: (LINEN_DARKEST.g * tint.g) / 255, b: (LINEN_DARKEST.b * tint.b) / 255 };
+    const shade = multiply(LINEN_DARKEST, porcelain["band-tint"]);
     const texts = ["ink", "ink-muted", "band-ink-subtle", "accent"];
 
     // ACT
@@ -168,6 +175,67 @@ describe("Porcelana tokens (styles/tokens.css)", () => {
   });
 
   it("should keep control outlines at 3:1 or more on every surface", () => {
+    // ARRANGE
+    const backgrounds = SURFACES;
+
+    // ACT
+    const failing = backgrounds.filter((bg) => ratioOf("line-strong", bg) < 3);
+
+    // ASSERT
+    expect(failing).toEqual([]);
+  });
+});
+
+describe("Porcelana night tokens (styles/tokens.css)", () => {
+  // The plum sections of the salon page: hero, gallery, plans, closing, header and footer (owner,
+  // 2026-12-01: the barbershop's dark page "ta bom", the all-ivory salon did not hold the eye).
+  const night = themeColors(TOKENS, "porcelain-night");
+  const ratioOf = (text: string, background: string) => {
+    const [fg, bg] = [night[text], night[background]];
+    if (!fg || !bg) throw new Error(`missing porcelain-night token: ${fg ? background : text}`);
+    return contrastRatio(fg, bg);
+  };
+  const SURFACES = ["base", "surface", "surface-raised"];
+
+  it("should paint the night sections plum with pearl text and a blush accent", () => {
+    // ARRANGE
+    const expected = {
+      base: { r: 37, g: 21, b: 25 },
+      ink: { r: 248, g: 240, b: 238 },
+      accent: { r: 237, g: 189, b: 192 },
+      "accent-ink": { r: 37, g: 21, b: 25 },
+    };
+
+    // ACT
+    const actual = Object.fromEntries(Object.keys(expected).map((name) => [name, night[name]]));
+
+    // ASSERT
+    expect(actual).toEqual(expected);
+  });
+
+  it("should keep every text colour at 4.5:1 or more on every night surface", () => {
+    // ARRANGE
+    const pairs = ["ink", "ink-muted", "ink-subtle", "accent"].flatMap((text) => SURFACES.map((bg) => [text, bg]));
+
+    // ACT
+    const failing = pairs.filter(([text, bg]) => ratioOf(text, bg) < 4.5);
+
+    // ASSERT
+    expect(failing).toEqual([]);
+  });
+
+  it("should keep the button text at 4.5:1 or more on the blush accent", () => {
+    // ARRANGE
+    const [text, background] = ["accent-ink", "accent"];
+
+    // ACT
+    const ratio = ratioOf(text, background);
+
+    // ASSERT
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("should keep control outlines at 3:1 or more on every night surface", () => {
     // ARRANGE
     const backgrounds = SURFACES;
 

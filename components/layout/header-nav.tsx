@@ -58,7 +58,7 @@ export function HeaderNav() {
             href={item.href}
             aria-current={isActive ? "true" : undefined}
             className={[
-              "relative inline-flex items-center py-2.5 font-mono text-label uppercase tracking-label transition-colors duration-micro ease-standard motion-reduce:transition-none",
+              "nav-link relative inline-flex items-center py-2.5 font-mono text-label uppercase tracking-label transition-colors duration-micro ease-standard motion-reduce:transition-none",
               "hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent",
               "after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-micro after:ease-standard motion-reduce:after:transition-none",
               isActive ? "text-accent after:scale-x-100" : "text-ink-muted",

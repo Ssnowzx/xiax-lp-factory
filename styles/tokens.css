@@ -235,54 +235,56 @@
 }
 
 /* =============================================================================
-   PORCELANA (data-theme="porcelain") — the salon page (change xiax-lp-v5-salon · D3).
-   The app's Porcelana recipe (APPbarbearia docs/DESIGN-SYSTEM.md §3–5): ivory, terracotta,
-   serif titles in normal case (Fraunces on the page, Bodoni Moda in the app), pill buttons, shadows tinted with the text colour and no
-   leather. Colours are literal "r g b" triplets so lib/ui/contrast.test.ts can prove every pair.
+   PORCELANA (data-theme="porcelain") — the salon page (change xiax-lp-v5-salon · D3; recoloured by
+   xiax-lp-v7-salon-night, owner 2026-12-01: "meio feia" next to the barbershop). Pearl ground, plum
+   ink and a wine accent (the esmalte vinho of the salon world) in place of the ivory and terracotta
+   that read as a generic page; serif titles in normal case, pill buttons, shadows tinted with the
+   ink. Colours are literal "r g b" triplets so lib/ui/contrast.test.ts can prove every pair.
    ============================================================================= */
 [data-theme="porcelain"] {
   color-scheme: light;
 
-  --base: 246 241 234;            /* #F6F1EA */
-  --surface: 253 250 245;         /* #FDFAF5 */
-  --surface-raised: 239 232 222;  /* #EFE8DE */
-  /* Sand of every other salon section (owner, 2026-10-28: "separar mais os setores"); inside a
+  --base: 245 236 233;            /* #F5ECE9 pearl */
+  --surface: 254 250 248;         /* #FEFAF8 */
+  --surface-raised: 242 232 229;  /* #F2E8E5 */
+  /* The linen file averages to the old ivory #F6F1EA; multiplied by this tint it averages to --base. */
+  --page-tint: 254 250 254;
+  /* Nude rosé of every other light section (owner, 2026-10-28: "separar mais os setores"); inside a
      band the cards turn to --surface, so they still lift off it. */
-  --band: 236 227 214;            /* #ECE3D6 · ink-subtle 4.6:1, accent 5.7:1 */
-  /* Multiplied over the linen (whose mean is the base colour) it averages to the band colour,
-     so tint = band ÷ base × 255. */
-  --band-tint: 245 240 233;
-  --overlay: 28 23 20;           /* #1C1714, used with alpha */
+  --band: 239 225 220;            /* #EFE1DC */
+  /* tint = band ÷ linen mean × 255, so the multiplied linen averages to the band colour. */
+  --band-tint: 248 238 240;
+  --overlay: 38 23 28;            /* #26171C, used with alpha */
 
-  --ink: 28 23 20;                /* #1C1714 · 14.6–17.1:1 */
-  /* Owner, 2026-10-28: "textos apagados" — body copy one step darker than the app's #6E625A. */
-  --ink-muted: 84 74 67;          /* #544A43 · ~8:1 on ivory */
-  --ink-subtle: 110 98 90;        /* #6E625A · 4.9–5.7:1: labels and notes, nothing lighter passes AA */
-  /* Labels inside a sand band, where the linen's dark weave would pull ink-subtle under AA. */
-  --band-ink-subtle: 100 89 82;   /* #645952 · 4.6:1 on the band's darkest weave */
+  --ink: 38 23 28;                /* #26171C plum ink · 13.5–16.6:1 */
+  /* Owner, 2026-10-28: "textos apagados" — body copy stays dark. */
+  --ink-muted: 86 69 74;          /* #56454A · 7.0–8.6:1 */
+  --ink-subtle: 108 90 95;        /* #6C5A5F · 4.8–6.2:1: labels and notes */
+  /* Labels inside a rosé band, where the linen's dark weave would pull ink-subtle under AA. */
+  --band-ink-subtle: 96 79 84;    /* #604F54 · 5.2:1 on the band's darkest weave */
 
-  --line: 227 217 204;            /* #E3D9CC · decorative divider */
-  --line-strong: 136 124 112;     /* #887C70 · control outline, 3.2–3.9:1 (a step under the app's #8F8377, so it holds on the sand band) */
+  --line: 232 218 214;            /* #E8DAD6 · decorative divider */
+  --line-strong: 138 118 123;     /* #8A767B · control outline, 3.3–4.1:1 */
 
-  --accent: 123 74 60;            /* #7B4A3C terracotta · 6.0–7.0:1 as text */
-  --accent-ink: 251 247 241;      /* #FBF7F1 · 6.8:1 on the accent */
-  --accent-quiet: 123 74 60;
+  --accent: 139 42 71;            /* #8B2A47 wine · 6.5–8.0:1 as text */
+  --accent-ink: 252 246 244;      /* #FCF6F4 · 7.8:1 on the accent */
+  --accent-quiet: 139 42 71;
 
   --success: 27 109 68;           /* #1B6D44 */
-  --success-ink: 251 247 241;
+  --success-ink: 252 246 244;
   --warning: 142 81 0;            /* #8E5100 */
-  --warning-ink: 251 247 241;
+  --warning-ink: 252 246 244;
   --danger: 180 35 24;            /* #B42318 */
-  --danger-ink: 251 247 241;
+  --danger-ink: 252 246 244;
   --info: 31 95 168;              /* #1F5FA8 */
-  --info-ink: 251 247 241;
+  --info-ink: 252 246 244;
 
-  /* warm and light: tinted with the text colour, never grey or black */
-  --shadow-e1: 0 1px 2px rgb(28 23 20 / 0.06), 0 4px 12px rgb(28 23 20 / 0.04);
-  --shadow-e2: 0 2px 6px rgb(28 23 20 / 0.06), 0 6px 16px rgb(28 23 20 / 0.05);
-  --shadow-e3: 0 8px 24px -4px rgb(28 23 20 / 0.08);
-  --shadow-e4: 0 16px 40px -8px rgb(28 23 20 / 0.10);
-  --shadow-e5: 0 28px 64px -12px rgb(28 23 20 / 0.12);
+  /* warm and light: tinted with the ink, never grey or black */
+  --shadow-e1: 0 1px 2px rgb(38 23 28 / 0.06), 0 4px 12px rgb(38 23 28 / 0.04);
+  --shadow-e2: 0 2px 6px rgb(38 23 28 / 0.06), 0 6px 16px rgb(38 23 28 / 0.05);
+  --shadow-e3: 0 8px 24px -4px rgb(38 23 28 / 0.09);
+  --shadow-e4: 0 16px 40px -8px rgb(38 23 28 / 0.12);
+  --shadow-e5: 0 28px 64px -12px rgb(38 23 28 / 0.14);
 
   /* the app's Porcelana radii; every button is a pill */
   --radius-control: 9999px;
@@ -296,12 +298,54 @@
   /* Fraunces titles in normal case, no capitals (the app uses Bodoni Moda 400; too thin on the page) */
   --display-transform: none;
   --display-tracking: -0.01em;
-  /* Fraunces at 500: firm strokes that stay readable on ivory down to the card titles. */
+  /* Fraunces at 500: firm strokes that stay readable on the pearl down to the card titles. */
   --display-weight: 500;
-  /* The serif italic is wider than Anton caps: the hero title must clear the phone (D3). */
+  /* The serif italic is wider than Anton caps: the hero title must clear the photo (D3). */
   --display-xl-size: clamp(2.4rem, 5.6vw, 5rem);
   /* No mono in Porcelana: the "mono" labels are Manrope in spaced caps, as in the app (D3). */
   --font-mono: var(--font-sans);
+}
+
+/* =============================================================================
+   PORCELANA NIGHT (data-theme="porcelain-night") — the plum sections of the salon page (change
+   xiax-lp-v7-salon-night): the hero, the gallery, the plans, the closing call, the header, the
+   footer and the phone bar. Set on a wrapper by components/landing/landing-page.tsx; only colours
+   and shadows change, so radii, fonts and the italic highlight stay Porcelana's. The plum and blush
+   echo the app's "Noite de Gala" salon look.
+   ============================================================================= */
+[data-theme="porcelain-night"] {
+  color-scheme: dark;
+
+  --base: 37 21 25;               /* #251519 plum */
+  --surface: 46 27 33;            /* #2E1B21 */
+  --surface-raised: 58 35 43;     /* #3A232B */
+  --overlay: 20 11 14;            /* #140B0E, used with alpha */
+
+  --ink: 248 240 238;             /* #F8F0EE · 12.8–15.6:1 */
+  --ink-muted: 220 200 202;       /* #DCC8CA · 9.0–11.0:1 */
+  --ink-subtle: 185 159 164;      /* #B99FA4 · 5.9–7.1:1 */
+
+  --line: 74 48 56;               /* #4A3038 · decorative divider */
+  --line-strong: 142 108 116;     /* #8E6C74 · control outline, 3.1–3.8:1 */
+
+  --accent: 237 189 192;          /* #EDBDC0 blush · 8.7–10.5:1 as text */
+  --accent-ink: 37 21 25;         /* #251519 · 10.5:1 on the accent */
+  --accent-quiet: 237 189 192;
+
+  --success: 123 196 127;         /* #7BC47F */
+  --success-ink: 37 21 25;
+  --warning: 232 184 75;          /* #E8B84B */
+  --warning-ink: 37 21 25;
+  --danger: 232 136 107;          /* #E8886B */
+  --danger-ink: 37 21 25;
+  --info: 127 178 217;            /* #7FB2D9 */
+  --info-ink: 37 21 25;
+
+  --shadow-e1: 0 1px 2px rgb(12 5 8 / 0.40);
+  --shadow-e2: 0 2px 6px rgb(12 5 8 / 0.45);
+  --shadow-e3: 0 8px 24px -4px rgb(12 5 8 / 0.55);
+  --shadow-e4: 0 16px 40px -8px rgb(12 5 8 / 0.60);
+  --shadow-e5: 0 28px 64px -12px rgb(12 5 8 / 0.68);
 }
 
 /* =============================================================================

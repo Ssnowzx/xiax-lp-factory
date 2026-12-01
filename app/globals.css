@@ -192,6 +192,37 @@ html.anim-ready:not(.gsap-live) .reveal-group[data-revealed="true"] .reveal-item
     inset 0 -1px 0 rgb(var(--line));
 }
 
+/* The linen file averages to the old ivory; multiplied by --page-tint the page averages to the
+   pearl --base (change xiax-lp-v7-salon-night). */
+[data-theme="porcelain"] body {
+  background-color: rgb(var(--page-tint));
+  background-blend-mode: multiply;
+}
+
+/* ---- Porcelana night — change xiax-lp-v7-salon-night (owner, 2026-12-01: "meio feia"). The
+   wrapper that LandingPage puts around a night section (and the header, footer and phone bar) is
+   `display: contents`, so it adds no box: it only swaps the colour tokens and the inherited text
+   colour. The section paints the plum itself, over the same linen, so the weave reads as velvet. */
+[data-theme="porcelain-night"] {
+  color: rgb(var(--ink));
+}
+/* The sticky header is solid plum: at 90% the pearl page showed through it as grey. */
+[data-theme="porcelain-night"] > header {
+  background-color: rgb(var(--base) / 0.97);
+}
+[data-theme="porcelain-night"] > section,
+[data-theme="porcelain-night"] > footer {
+  background-color: rgb(var(--base));
+  background-image: url("/textures/linen-v1.webp");
+  background-image: image-set(
+    url("/textures/linen-v1.avif") type("image/avif"),
+    url("/textures/linen-v1.webp") type("image/webp")
+  );
+  background-size: 512px 512px;
+  background-repeat: repeat;
+  background-blend-mode: multiply;
+}
+
 /* ---- Radix Accordion (FAQ): expand/collapse por altura medida do Radix ----
    Usa --radix-accordion-content-height. Overflow:hidden no Content reserva a caixa;
    gated por anim-ready; reduced-motion neutraliza abaixo. */
@@ -248,12 +279,39 @@ html.anim-ready .overflow-hidden[data-state="open"] {
 .frame-arch {
   border-radius: var(--arch-radius, var(--radius-media));
 }
+/* The salon hero's arch on a 4:5 portrait: a true half circle on top (half the width across, 40% of
+   the height down = the same length), the media radius at the bottom — a salon mirror. */
+.frame-arch-portrait {
+  border-radius: 50% 50% var(--radius-media) var(--radius-media) / 40% 40% var(--radius-media) var(--radius-media);
+}
 
 /* Porcelana reading (owner, 2026-10-28: "não dá de ler direito", "textos apagados"): text at
    Manrope 500, and the FAQ questions — whole sentences — in the title serif and normal case
    instead of spaced mono caps. Unlayered, so they beat the utilities; the dark theme is untouched. */
 [data-theme="porcelain"] body {
   font-weight: 500;
+}
+/* Kickers and buttons in sentence case (change xiax-lp-v7-salon-night): spaced capitals over every
+   heading read as template chrome on a beauty page. The kicker turns to the accent in semibold, the
+   button keeps its label as written. DOM text is unchanged, so the QA text baselines hold. */
+[data-theme="porcelain"] .kicker {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgb(var(--accent));
+}
+[data-theme="porcelain"] .nav-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+[data-theme="porcelain"] .btn {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 [data-theme="porcelain"] .faq-question {
   font-family: var(--font-display), Georgia, serif;
