@@ -6,11 +6,12 @@ import { BARBERSHOP } from "@/lib/content/barbershop";
 import { SALON_FEATURES, featureIdsIn } from "@/lib/content/salon-features";
 
 /**
- * What the app does NOT do for a salon yet, copied from the app's map (proposal of
- * xiax-lp-v5-salon) on 2026-10-28. When the app launches one, flip its status in
- * salon-features.ts AND take it off this list, in the same change.
+ * Salon features the app does, checked against its roadmap (items 2, 6, 7 and 8) on 2026-12-02.
+ * They belong to the Completo plan, which is not on sale yet (lib/data/plans.ts keeps it "soon").
  */
-const NOT_IN_APP_ON_2026_10_28: readonly SalonFeatureId[] = [
+const IN_APP_ON_2026_12_02: readonly SalonFeatureId[] = [
+  "professionalChoice",
+  "pricePerProfessional",
   "pauseTime",
   "multiProfessionalVisit",
   "roomsAndEquipment",
@@ -21,13 +22,30 @@ const NOT_IN_APP_ON_2026_10_28: readonly SalonFeatureId[] = [
   "salonCatalog",
 ];
 
+/**
+ * What the app does NOT do for a salon yet. Anything planned goes here as `coming`; when the app
+ * launches it, flip its status in salon-features.ts AND move it to the list above, in one change.
+ */
+const NOT_IN_APP_ON_2026_12_02: readonly SalonFeatureId[] = [];
+
 /** Every page content whose text can mention a salon feature. */
 const CONTENTS = [BARBERSHOP];
 
 describe("SALON_FEATURES", () => {
+  it("should mark as available everything the app already does for a salon", () => {
+    // ARRANGE
+    const live = IN_APP_ON_2026_12_02;
+
+    // ACT
+    const pending = live.filter((id) => SALON_FEATURES[id].status !== "available");
+
+    // ASSERT
+    expect(pending).toEqual([]);
+  });
+
   it("should never mark as available a feature the app does not have yet", () => {
     // ARRANGE
-    const missing = NOT_IN_APP_ON_2026_10_28;
+    const missing = NOT_IN_APP_ON_2026_12_02;
 
     // ACT
     const sold = missing.filter((id) => SALON_FEATURES[id].status === "available");
@@ -36,26 +54,15 @@ describe("SALON_FEATURES", () => {
     expect(sold).toEqual([]);
   });
 
-  it("should mark pause, shared visits, rooms, technical record, packages, anamnesis, commission and catalog as coming", () => {
+  it("should place every registered feature on exactly one of the two dated lists", () => {
     // ARRANGE
-    const ids = NOT_IN_APP_ON_2026_10_28;
+    const registered = Object.keys(SALON_FEATURES).sort();
 
     // ACT
-    const statuses = ids.map((id) => SALON_FEATURES[id].status);
+    const listed = [...IN_APP_ON_2026_12_02, ...NOT_IN_APP_ON_2026_12_02].sort();
 
     // ASSERT
-    expect(statuses.every((status) => status === "coming")).toBe(true);
-  });
-
-  it("should mark as available what the app already does for a salon", () => {
-    // ARRANGE
-    const live: readonly SalonFeatureId[] = ["professionalChoice", "pricePerProfessional"];
-
-    // ACT
-    const statuses = live.map((id) => SALON_FEATURES[id].status);
-
-    // ASSERT
-    expect(statuses).toEqual(["available", "available"]);
+    expect(listed).toEqual(registered);
   });
 
   it("should give every feature a name and the pain it solves", () => {

@@ -15,9 +15,9 @@ const GREETING = "Olá! Tenho um salão de beleza e quero conhecer o Xchair.";
 
 export const SALON: PageContent = {
   page: "salon",
-  order: ["hero", "pain", "steps", "numbers", "waitlist", "salonFeatures", "cash", "gallery", "showcase", "plans", "faq", "final"],
+  order: ["hero", "film", "pain", "steps", "numbers", "waitlist", "salonFeatures", "cash", "gallery", "showcase", "plans", "faq", "final"],
   // Plum with blush between the light sections (owner, 2026-12-01: the all-ivory page read "meio feia").
-  night: { sections: ["hero", "gallery", "plans", "final"], chrome: true },
+  night: { sections: ["hero", "film", "gallery", "plans", "final"], chrome: true },
   seo: {
     path: "/salao",
     title: "Sistema de Agendamento para Salão de Beleza | Xchair",
@@ -54,6 +54,23 @@ export const SALON: PageContent = {
     },
     phoneScreen: SCREENS.salonHome,
     message: SALON_REMINDER_DAY_BEFORE,
+  },
+
+  film: {
+    kicker: "Veja funcionando",
+    title: "Um dia do seu salão, em um minuto e meio.",
+    body: "A cliente marca sozinha, o lembrete sai, a vaga de quem desmarca acha outra dona e o dinheiro do mês aparece fechado.",
+    video: { desktop: "/film/xchair-salao-1080.mp4", mobile: "/film/xchair-salao-720.mp4" },
+    poster: {
+      src: "/film/xchair-salao-cover.jpg",
+      width: 2400,
+      height: 1350,
+      alt: "Celular com a página do Salão Aurora num nicho em arco cor de vinho, numa parede rosa com sombra de folhas, entre uma esfera e um aro dourados.",
+    },
+    duration: "1 min 21 s",
+    description:
+      "O filme não tem narração, só música. Mostra a cliente marcando manicure e pedicure com duas profissionais, as mensagens de confirmação e lembrete no WhatsApp, a agenda com a pausa da coloração e os lavatórios, a vaga de quem desmarcou indo para a lista de espera, a ficha com alergia e fórmula, a comanda dividida entre Pix e cartão, a comissão, o faturamento do mês e os quatro estilos da página.",
+    note: "O filme mostra o plano Completo, que abre em breve. Telas reais do Xchair, com dados de exemplo.",
   },
 
   pain: {
@@ -142,8 +159,8 @@ export const SALON: PageContent = {
   salonFeatures: {
     kicker: "Feito para salão",
     title: "Feito para a rotina do salão.",
-    body: "Cada profissional com a sua agenda, a química com o tempo dela, cabelo e unha na mesma visita. É isso que o Xchair está ganhando para o salão.",
-    // Both the available ones and the coming ones are Completo features; the note says so plainly.
+    body: "Cada profissional com a sua agenda, a química com o tempo dela, cabelo e unha na mesma visita. Tudo isso já funciona no app.",
+    // All built; the Completo that carries them is not on sale yet, and the note says so plainly.
     items: [
       "professionalChoice",
       "pricePerProfessional",
@@ -156,7 +173,7 @@ export const SALON: PageContent = {
       "commissionAndPartner",
       "salonCatalog",
     ],
-    note: "Estes recursos são do plano Completo, que está em construção; os marcados com “Em breve” ainda não estão no app. Hoje, o Essencial atende 1 profissional, com agenda, WhatsApp automático, lista de espera e caixa.",
+    note: "Estes recursos já funcionam no app e fazem parte do plano Completo, que abre em breve. Hoje, o Essencial atende 1 profissional, com agenda, WhatsApp automático, lista de espera e caixa.",
   },
 
   cash: {
@@ -187,7 +204,7 @@ export const SALON: PageContent = {
       "Serviços com preço e duração",
       "O próximo horário livre na capa",
       "Área da cliente com o próximo horário, o histórico e “repetir o último serviço”",
-      "Cartão fidelidade digital: a cada tantas visitas, um benefício",
+      "Cartão fidelidade digital, no Completo: a cada tantas visitas, um benefício",
     ],
     // The salon looks the owner switches between in the panel (Configurações › Aparência), all
     // live today. Shown so the owner knows the page can change, never as a pick-one-here.
@@ -223,7 +240,7 @@ export const SALON: PageContent = {
 
   plans: {
     title: "Comece hoje. Cresça com o Completo.",
-    body: "O Essencial já está no ar: agenda, WhatsApp automático, lista de espera e caixa, para 1 profissional. O Completo traz a equipe e a rotina do salão; ele e o Signature usam o mesmo sistema e estão em construção.",
+    body: "O Essencial já está no ar: agenda, WhatsApp automático, lista de espera e caixa, para 1 profissional. O Completo, com a equipe e a rotina do salão, já funciona no app e abre em breve. O Signature está em construção.",
     featured: "completo",
     featuredLabel: "O plano do salão",
     cards: {
@@ -234,9 +251,9 @@ export const SALON: PageContent = {
           "Lista de espera: a vaga de quem desmarca vira oferta para a próxima da fila",
           "Sua página de agendamento, com suas fotos, serviços, preços e o próximo horário livre",
           "Agenda do dia com encaixe e o painel “Precisa de atenção hoje”",
-          "Área da cliente, ficha com histórico e cartão fidelidade",
+          "Área da cliente e ficha com histórico",
           "Caixa com a taxa da maquininha já descontada, meta e resultado do mês, extrato em CSV",
-          "No navegador do celular e do computador",
+          "No navegador do celular e do computador, e instalável na tela inicial",
         ],
       },
       completo: {
@@ -254,6 +271,8 @@ export const SALON: PageContent = {
           [{ feature: "salonCatalog" }],
           "Comanda com pagamento dividido, caixa do dia com fechamento conferido e contas a pagar e a receber",
           "Estoque com custo, permissões por função e metas por profissional",
+          "Cartão fidelidade, avaliações e loja na página do salão",
+          "Relatórios: quanto rende cada atendimento, onde a agenda fica vazia e quem parou de voltar",
         ],
       },
       signature: {
@@ -291,9 +310,9 @@ export const SALON: PageContent = {
         id: "pausa",
         question: "A agenda entende o tempo de pausa da química?",
         answer: [
-          "Ainda não. O ",
+          "Entende. Com o ",
           { feature: "pauseTime", text: "tempo de pausa da química" },
-          " está em construção para o Completo: enquanto a química age, a agenda deixa a profissional livre para outra cliente. Hoje, cada serviço tem a duração que você define, e a agenda reserva esse tempo inteiro.",
+          ", enquanto a química age, a agenda deixa a profissional livre para outra cliente e oferece esse horário no site. Ele faz parte do Completo, que abre em breve. No Essencial, cada serviço tem a duração que você define, e a agenda reserva esse tempo inteiro.",
         ],
       },
       {
@@ -333,7 +352,7 @@ export const SALON: PageContent = {
         id: "celular",
         question: "Funciona no celular?",
         answer:
-          "Sim. A página do seu salão e o seu painel abrem no navegador do celular e do computador, sem instalar nada. O app para instalar no celular vem em breve.",
+          "Sim. A página do seu salão e o seu painel abrem no navegador do celular e do computador, sem instalar nada. Quem quiser pode instalar na tela inicial, direto pelo navegador, e abrir como um app. O app nas lojas vem depois.",
       },
     ],
   },

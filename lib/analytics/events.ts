@@ -19,6 +19,8 @@ export type AnalyticsEvent =
   // existir). A conversa acontece fora da página, então o clique é a conversão que dá para medir.
   // v5 (xiax-lp-v5-salon · D9): `page` tells the barbershop's clicks from the salon's.
   | { name: "cta_click"; page: PageId; placement: CtaPlacement }
+  // the product film started playing (change xiax-lp-v8-salon-film): once per visit
+  | { name: "film_play"; page: PageId }
   // abertura de uma pergunta do FAQ (sinal de objeção). Message Map V2 §faq:
   // 5 objeções (ordem whatsapp → preço → config → marketplace → celular).
   | { name: "faq_open"; question: FaqQuestionId }

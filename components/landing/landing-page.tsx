@@ -10,6 +10,7 @@ import { StickyCtaBar } from "@/components/layout/sticky-cta-bar";
 import { Caixa } from "@/components/sections/caixa";
 import { ComoFunciona } from "@/components/sections/como-funciona";
 import { Dor } from "@/components/sections/dor";
+import { Filme } from "@/components/sections/filme";
 import { Faq } from "@/components/sections/faq";
 import { FeitoParaSalao } from "@/components/sections/feito-para-salao";
 import { Final } from "@/components/sections/final";
@@ -26,6 +27,7 @@ import { Planos } from "@/components/sections/planos";
 
 const SECTIONS: Record<SectionKey, (content: PageContent) => ReactNode> = {
   hero: (c) => <Hero content={c.hero} page={c.page} greeting={c.whatsapp.greeting} />,
+  film: (c) => (c.film ? <Filme content={c.film} page={c.page} /> : null),
   pain: (c) => <Dor content={c.pain} />,
   steps: (c) => <ComoFunciona content={c.steps} />,
   numbers: (c) => <Numeros content={c.numbers} />,
