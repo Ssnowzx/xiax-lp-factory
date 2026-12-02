@@ -228,6 +228,8 @@ html.anim-ready:not(.gsap-live) .reveal-group[data-revealed="true"] .reveal-item
    page body. */
 .film-ledge {
   color: rgb(var(--ink));
+}
+[data-theme="porcelain"].film-ledge {
   background-color: rgb(var(--page-tint));
   background-image: url("/textures/linen-v1.webp");
   background-image: image-set(
@@ -236,6 +238,80 @@ html.anim-ready:not(.gsap-live) .reveal-group[data-revealed="true"] .reveal-item
   );
   background-size: 512px 512px;
   background-blend-mode: multiply;
+}
+
+/* ---- Barbershop walls — change xiax-lp-v9-barbershop-film. The same running-bond tiles as the
+   film's set: one 148 px SVG with the grout lines (no request). The stroke is the theme's --grout,
+   the worst ground a text can meet, and lib/ui/contrast.test.ts proves the text on it. The tone is
+   a `display: contents` wrapper, as the salon's night one. */
+[data-theme="tile"],
+[data-theme="bottle"] {
+  color: rgb(var(--ink));
+}
+[data-theme="bottle"] > header {
+  background-color: rgb(var(--base) / 0.97);
+}
+[data-theme="tile"] > section,
+[data-theme="tile"].film-ledge {
+  background-color: rgb(var(--base));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cpath d='M0 1H148M0 75H148M1 1V75M75 75V148' stroke='%23DEE1DB' stroke-width='2'/%3E%3C/svg%3E");
+}
+[data-theme="bottle"] > section,
+[data-theme="bottle"] > footer {
+  background-color: rgb(var(--base));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cpath d='M0 1H148M0 75H148M1 1V75M75 75V148' stroke='%23122B22' stroke-width='2'/%3E%3C/svg%3E");
+}
+/* Brass rail of the film's wall where a green section meets a light one. */
+[data-theme="bottle"] > section:not(#hero)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #8a6424, #e6c17a 22%, #b98a3c 48%, #f1d592 74%, #8a6424);
+}
+/* Barbershop reading (change xiax-lp-v9-barbershop-film). Anton capitals carry accents above the cap
+   line, so two-line titles need air; notes and FAQ questions are sentences, and spaced mono capitals
+   wrapped badly on a phone: both go to the text face in sentence case. Salon untouched. */
+[data-theme="dark"] h2.type-display {
+  line-height: 1.14;
+  text-wrap: balance;
+}
+/* The money lost to no-shows is the section's whole argument. */
+[data-theme="dark"] #dor .text-display-xl {
+  font-size: clamp(3.75rem, 8vw, 7.5rem);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  [data-theme="dark"] #dor .text-display-xl {
+    font-size: clamp(4rem, 20vw, 6rem);
+  }
+}
+[data-theme="dark"] .fine-print {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-theme="dark"] .faq-question {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Two leather sections in a row share one gap instead of stacking two. */
+[data-theme="dark"] #numeros {
+  padding-top: 0;
+}
+/* The hero scene: the copy's side of the wall is dimmed for the text; on a phone the picture melts
+   into the wall above it and into the next section below. */
+.scene-hero__shade {
+  background: linear-gradient(90deg, rgb(8 24 18 / 0.86) 0%, rgb(8 24 18 / 0.66) 34%, rgb(8 24 18 / 0) 60%);
+}
+@media (max-width: 767px) {
+  .scene-hero__shade {
+    background: linear-gradient(rgb(var(--base)) 0%, rgb(var(--base) / 0) 16%, rgb(var(--base) / 0) 74%, rgb(var(--base) / 0.7) 100%);
+  }
 }
 
 /* ---- Radix Accordion (FAQ): expand/collapse por altura medida do Radix ----

@@ -22,7 +22,7 @@ export function Numeros({ content }: { content: NumbersContent }) {
       </div>
 
       <Reveal group>
-        <ul className="mt-block grid gap-x-8 gap-y-10 sm:grid-cols-3 sm:items-end">
+        <ul className="mt-block grid gap-x-8 gap-y-7 sm:grid-cols-3 sm:items-end sm:gap-y-10">
           {content.stats.map((stat) => (
             <li key={stat.value} className="reveal-item">
               <StatNumber

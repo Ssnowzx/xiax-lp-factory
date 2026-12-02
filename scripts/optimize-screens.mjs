@@ -15,6 +15,8 @@
  * The `salon-*` slots come from the salon masters (`salon-home`, `salon-time-choice`, `salon-confirmed`,
  * `salon-day-agenda`); the salon month chart has its own light board (`salon-month-results`).
  *
+ * The barbershop page has its own crops, from captures of the app: `scripts/barbershop-screens.mjs`.
+ *
  * Run: `node scripts/optimize-screens.mjs`. Idempotent.
  */
 import sharp from "sharp";
@@ -30,13 +32,6 @@ const SCALE = 2;
 
 /** slot → master + crop box in CSS px (null = the whole artboard). */
 const SLOTS = [
-  { slot: "barbershop-home", master: "barbershop-home", crop: null },
-  { slot: "day-agenda", master: "day-agenda", crop: { x: 0, y: 0, w: 1440, h: 900 } },
-  { slot: "step-time-choice", master: "time-choice", crop: { x: 0, y: 296, w: 390, h: 390 } },
-  { slot: "step-day-agenda", master: "day-agenda", crop: { x: 274, y: 600, w: 421, h: 421 } },
-  { slot: "step-confirmed", master: "confirmed", crop: { x: 0, y: 300, w: 390, h: 390 } },
-  { slot: "attention-today", master: "day-agenda", crop: { x: 1080, y: 236, w: 336, h: 380 } },
-  { slot: "month-results", master: "month-results", crop: { x: 265, y: 372, w: 790, h: 476 } },
   // Salon (change xiax-lp-v5-salon · design D5). Example data: "Salão Aurora".
   { slot: "salon-home", master: "salon-home", crop: null },
   { slot: "salon-day-agenda", master: "salon-day-agenda", crop: { x: 0, y: 0, w: 1440, h: 900 } },
@@ -49,7 +44,7 @@ const SLOTS = [
   { slot: "salon-month-results", master: "salon-month-results", crop: { x: 255, y: 90, w: 740, h: 424 } },
   // The booking page's home in each look the owner picks in the panel (#modelos). Masters in
   // `themes/`, captured by the app; names and descriptions in `themes/themes.json`.
-  ...["navalha", "velha-guarda", "poste", "oficina", "porcelana", "rose", "salvia", "noite-de-gala"].map((id) => ({
+  ...["porcelana", "rose", "salvia", "noite-de-gala"].map((id) => ({
     slot: `theme-${id}`,
     master: `themes/${id}`,
     crop: null,

@@ -14,13 +14,14 @@ export interface Screen {
 }
 
 export type ScreenId =
-  | "barbershopHome"
-  | "dayAgenda"
-  | "stepTimeChoice"
-  | "stepDayAgenda"
-  | "stepConfirmed"
-  | "attentionToday"
-  | "monthResults"
+  | "centralStepTime"
+  | "centralStepAgenda"
+  | "centralStepConfirmed"
+  | "centralWaitlist"
+  | "centralGoal"
+  | "centralCommission"
+  | "centralRent"
+  | "centralTicket"
   | "salonHome"
   | "salonDayAgenda"
   | "salonStepTimeChoice"
@@ -38,47 +39,54 @@ export type ScreenId =
   | "themeNoiteDeGala";
 
 export const SCREENS: Record<ScreenId, Screen> = {
-  barbershopHome: {
-    src: "/screens/barbershop-home.webp",
-    width: 780,
-    height: 1688,
-    alt: "Tela de início da página de uma barbearia de exemplo no celular: foto da casa, botão Agendar horário, o próximo horário do cliente e os serviços com duração e preço.",
+  // Barbershop cuts of the running app (scripts/barbershop-screens.mjs, 3 px per CSS px).
+  centralStepTime: {
+    src: "/screens/central-step-time.webp",
+    width: 1170,
+    height: 1170,
+    alt: "Escolha do horário no celular: os dias de março com sábado, 14, escolhido, as 15:00 marcadas e a barra com Sábado, 14, 15:00, Corte + Barba com Diego e o botão Continuar.",
   },
-  dayAgenda: {
-    src: "/screens/day-agenda.webp",
-    width: 2880,
-    height: 1800,
-    alt: "Painel do dono no computador com a agenda do dia: agendados, confirmados, encaixes e recebido hoje no topo, os horários do dia com a linha da hora atual e, ao lado, o quadro Precisa de atenção hoje.",
+  centralStepAgenda: {
+    src: "/screens/central-step-agenda.webp",
+    width: 1170,
+    height: 1170,
+    alt: "Trecho da agenda de sábado: atendimentos confirmados ou sem resposta e, das 15:00 às 16:15, o novo horário de Lucas Fontes, Corte + Barba.",
   },
-  stepTimeChoice: {
-    src: "/screens/step-time-choice.webp",
-    width: 780,
-    height: 780,
-    alt: "Escolha do horário no celular: dias da semana com sábado lotado e domingo fechado, e os horários livres de manhã, de tarde e de noite, com 15h00 escolhido.",
+  centralStepConfirmed: {
+    src: "/screens/central-step-confirmed.webp",
+    width: 1170,
+    height: 1170,
+    alt: "Tela de agendamento confirmado no celular: sábado, 14 de março às 15:00, Corte + Barba.",
   },
-  stepDayAgenda: {
-    src: "/screens/step-day-agenda.webp",
-    width: 842,
-    height: 842,
-    alt: "Trecho da agenda do dia: atendimentos com status confirmado ou sem resposta, um encaixe, a linha da hora atual às 14h20 e um horário livre com 3 clientes na lista de espera.",
+  centralWaitlist: {
+    src: "/screens/central-waitlist.webp",
+    width: 1170,
+    height: 900,
+    alt: "Agenda do barbeiro: um horário livre com 1 cliente na lista de espera e o botão Oferecer vaga, e a vaga das 15:30 às 16:15 reservada para a lista de espera.",
   },
-  stepConfirmed: {
-    src: "/screens/step-confirmed.webp",
-    width: 780,
-    height: 780,
-    alt: "Tela de horário confirmado no celular: sexta, 30 de outubro às 15h00, com o serviço e o profissional logo abaixo.",
+  centralGoal: {
+    src: "/screens/central-goal.webp",
+    width: 1074,
+    height: 477,
+    alt: "Faturamento do mês: R$ 2.298,91 de R$ 5.000. Com o que já está agendado, fecha em R$ 4.809 e faltam R$ 191 para a meta.",
   },
-  attentionToday: {
-    src: "/screens/attention-today.webp",
-    width: 672,
-    height: 760,
-    alt: "Quadro Precisa de atenção hoje: 5 clientes ainda não confirmaram e um barbeiro está livre das 16h às 17h com 3 clientes esperando vaga, cada aviso com o botão da ação.",
+  centralCommission: {
+    src: "/screens/central-commission.webp",
+    width: 1074,
+    height: 990,
+    alt: "Comissão de um corte, aberta: valor cobrado R$ 40, base R$ 40, regra de 50% e R$ 20 pagos ao barbeiro.",
   },
-  monthResults: {
-    src: "/screens/month-results.webp",
-    width: 1580,
-    height: 952,
-    alt: "Gráfico de faturamento acumulado do mês: R$ 48.320 até o dia 28, a meta de R$ 55 mil e a previsão de fechar em R$ 54.190 com o que já está agendado.",
+  centralRent: {
+    src: "/screens/central-rent.webp",
+    width: 1122,
+    height: 492,
+    alt: "Cadastro do barbeiro com a remuneração em Aluguel de cadeira e o valor do aluguel em R$ 180.",
+  },
+  centralTicket: {
+    src: "/screens/central-ticket.webp",
+    width: 1074,
+    height: 642,
+    alt: "Pagamentos de uma comanda: R$ 40 no Pix e R$ 45 no crédito em 2 vezes, com a taxa de R$ 2,07 e o líquido de R$ 42,93.",
   },
   salonHome: {
     src: "/screens/salon-home.webp",
@@ -124,27 +132,27 @@ export const SCREENS: Record<ScreenId, Screen> = {
   },
   // The home of the booking page in each look the owner picks in the panel (#modelos).
   themeNavalha: {
-    src: "/screens/theme-navalha.webp",
-    width: 780,
-    height: 1688,
+    src: "/screens/central-home.webp",
+    width: 1170,
+    height: 2532,
     alt: "Página de uma barbearia de exemplo no estilo Navalha: fundo escuro, o nome Barbearia Central em serifa com detalhe champanhe e o botão Agendar horário em champanhe.",
   },
   themeVelhaGuarda: {
-    src: "/screens/theme-velha-guarda.webp",
-    width: 780,
-    height: 1688,
+    src: "/screens/central-velha-guarda.webp",
+    width: 1170,
+    height: 2532,
     alt: "Página de uma barbearia de exemplo no estilo Velha Guarda: fundo de madeira escura, o nome Barbearia Central em serifa clássica com detalhe em dourado envelhecido e o botão Agendar horário dourado.",
   },
   themePoste: {
-    src: "/screens/theme-poste.webp",
-    width: 780,
-    height: 1688,
+    src: "/screens/central-poste.webp",
+    width: 1170,
+    height: 2532,
     alt: "Página de uma barbearia de exemplo no estilo Poste: papel claro abaixo da foto, o nome Barbearia Central em letras condensadas com destaque vermelho e o botão Agendar horário vermelho.",
   },
   themeOficina: {
-    src: "/screens/theme-oficina.webp",
-    width: 780,
-    height: 1688,
+    src: "/screens/central-oficina.webp",
+    width: 1170,
+    height: 2532,
     alt: "Página de uma barbearia de exemplo no estilo Oficina: fundo verde-garrafa quase preto, o nome Barbearia Central em letras condensadas com destaque em latão e o botão Agendar horário em latão.",
   },
   themePorcelana: {

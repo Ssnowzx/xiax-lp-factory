@@ -318,21 +318,23 @@ describe("salon content", () => {
 
   it("should put the hero, film, gallery, plans and closing call on the night palette, with the page chrome", () => {
     // ARRANGE — owner, 2026-12-01: the all-ivory page did not hold the eye next to the dark barbershop
-    const expected = { sections: ["hero", "film", "gallery", "plans", "final"], chrome: true };
+    const expected = ["hero", "film", "gallery", "plans", "final"];
 
     // ACT
-    const night = SALON.night;
+    const { tones } = SALON;
 
     // ASSERT
-    expect(night).toEqual(expected);
+    expect(Object.keys(tones?.sections ?? {})).toEqual(expected);
+    expect(new Set(Object.values(tones?.sections ?? {}))).toEqual(new Set(["porcelain-night"]));
+    expect(tones?.chrome).toBe("porcelain-night");
   });
 
   it("should only darken sections the page shows", () => {
     // ARRANGE
-    const sections = SALON.night?.sections ?? [];
+    const sections = Object.keys(SALON.tones?.sections ?? {});
 
     // ACT
-    const strays = sections.filter((key) => !SALON.order.includes(key));
+    const strays = sections.filter((key) => !SALON.order.some((shown) => shown === key));
 
     // ASSERT
     expect(strays).toEqual([]);
@@ -349,7 +351,7 @@ describe("salon content", () => {
     // ASSERT
     expect(photo?.src).toMatch(/^\/hero\/.+\.jpg$/);
     expect(photo?.alt).toMatch(/cabeleireira/i);
-    expect(hero.phoneScreen.src).toBe("/screens/salon-home.webp");
+    expect("phoneScreen" in hero ? hero.phoneScreen.src : null).toBe("/screens/salon-home.webp");
     expect(message?.parts.map((part) => part.text).join("")).toMatch(/Lembrete/);
   });
 });
