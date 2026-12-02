@@ -167,7 +167,7 @@ describe("salon content", () => {
     const files = [film?.video.desktop, film?.video.mobile, film?.poster.src];
 
     // ASSERT
-    expect(files).toEqual(["/film/xchair-salao-1080.mp4", "/film/xchair-salao-720.mp4", "/film/xchair-salao-cover.jpg"]);
+    expect(files).toEqual(["/film/xchair-salao-1080.mp4", "/film/xchair-salao-720.mp4", "/film/xchair-salao-cover-2.jpg"]);
     expect(film?.poster.alt.length).toBeGreaterThan(40);
     // Twice the widest the film is shown (1200 px), so the cover stays sharp on a retina screen
     expect(film?.poster.width).toBeGreaterThanOrEqual(2400);

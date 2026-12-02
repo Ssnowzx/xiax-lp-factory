@@ -62,7 +62,7 @@ export const SALON: PageContent = {
     body: "A cliente marca sozinha, o lembrete sai, a vaga de quem desmarca acha outra dona e o dinheiro do mês aparece fechado.",
     video: { desktop: "/film/xchair-salao-1080.mp4", mobile: "/film/xchair-salao-720.mp4" },
     poster: {
-      src: "/film/xchair-salao-cover.jpg",
+      src: "/film/xchair-salao-cover-2.jpg",
       width: 2400,
       height: 1350,
       alt: "Celular com a página do Salão Aurora num nicho em arco cor de vinho, numa parede rosa com sombra de folhas, entre uma esfera e um aro dourados.",
