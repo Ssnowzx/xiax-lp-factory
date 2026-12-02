@@ -58,11 +58,11 @@ function GalleryImage({ slot, kind, src, alt }: GalleryImageProps) {
  * tilts. The frame clips, so depth inside it comes from parallax, not translateZ: a
  * layered photo moves plate and subject at different speeds; any other photo moves whole.
  */
-function GallerySlotBox({ slot }: { slot: GallerySlot }) {
+function GallerySlotBox({ slot, phonePairs = false }: { slot: GallerySlot; phonePairs?: boolean }) {
   const isFeature = slot.role === "feature";
   return (
     // self-start keeps the box as tall as its 16:9 frame, as before the wrapper existed
-    <div className={cn("reveal-item self-start", slot.colSpan)} data-depth-card data-slot={slot.id}>
+    <div className={cn("reveal-item self-start", phonePairs && isFeature && "col-span-2", slot.colSpan)} data-depth-card data-slot={slot.id}>
       <div
         className={cn(
           "media-frame",
@@ -103,10 +103,10 @@ export function Galeria({ content }: { content: GalleryContent }) {
           As imagens carregam lazy abaixo da dobra (fora do first-load). */}
       <Reveal
         group
-        className="grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-12"
+        className={cn("grid gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-12", content.phonePairs ? "grid-cols-2 max-sm:gap-3" : "grid-cols-1")}
       >
         {content.slots.map((slot) => (
-          <GallerySlotBox key={slot.id} slot={slot} />
+          <GallerySlotBox key={slot.id} slot={slot} phonePairs={content.phonePairs} />
         ))}
       </Reveal>
     </Section>

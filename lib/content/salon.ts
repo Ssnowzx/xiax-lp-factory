@@ -17,7 +17,16 @@ export const SALON: PageContent = {
   page: "salon",
   order: ["hero", "film", "pain", "steps", "numbers", "waitlist", "salonFeatures", "cash", "gallery", "showcase", "plans", "faq", "final"],
   // Plum with blush between the light sections (owner, 2026-12-01: the all-ivory page read "meio feia").
-  night: { sections: ["hero", "film", "gallery", "plans", "final"], chrome: true },
+  tones: {
+    sections: {
+      hero: "porcelain-night",
+      film: "porcelain-night",
+      gallery: "porcelain-night",
+      plans: "porcelain-night",
+      final: "porcelain-night",
+    },
+    chrome: "porcelain-night",
+  },
   seo: {
     path: "/salao",
     title: "Sistema de Agendamento para Salão de Beleza | Xchair",
@@ -57,6 +66,7 @@ export const SALON: PageContent = {
   },
 
   film: {
+    skin: "rose",
     kicker: "Veja funcionando",
     title: "Um dia do seu salão, em um minuto e meio.",
     body: "A cliente marca sozinha, o lembrete sai, a vaga de quem desmarca acha outra dona e o dinheiro do mês aparece fechado.",

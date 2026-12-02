@@ -8,10 +8,12 @@ import { PLANS } from "@/lib/data/plans";
 
 const FUNNEL: readonly SectionKey[] = [
   "hero",
+  "film",
   "pain",
   "steps",
   "numbers",
   "waitlist",
+  "barberFeatures",
   "cash",
   "gallery",
   "showcase",
@@ -163,16 +165,113 @@ describe("barbershop content", () => {
     expect(pointsToPanel).toBe(true);
   });
 
-  it("should stay on its own dark theme, with no night sections and the computer window in the hero", () => {
+  it("should open on the chair scene, with its own cut for the phone and the WhatsApp reminder", () => {
     // ARRANGE
-    const { night, hero } = BARBERSHOP;
+    const { hero } = BARBERSHOP;
 
     // ACT
-    const desktopScreen = "desktopScreen" in hero ? hero.desktopScreen.src : null;
+    const scene = "scene" in hero ? hero.scene : null;
+    const message = "message" in hero ? hero.message.parts.map((part) => part.text).join("") : "";
 
     // ASSERT
-    expect(night).toBeUndefined();
-    expect(desktopScreen).toBe("/screens/day-agenda.webp");
+    expect(scene?.desktop.src).toBe("/hero/barbershop-scene.jpg");
+    expect(scene?.mobile.src).toBe("/hero/barbershop-scene-mobile.jpg");
+    expect(scene?.mobile.alt).toBe(scene?.desktop.alt);
+    expect(scene?.desktop.alt).toMatch(/cadeira/i);
+    expect(message).toMatch(/Lembrete/);
+  });
+
+  it("should show the film right after the hero, with an upright version for the phone", () => {
+    // ARRANGE
+    const { film, order } = BARBERSHOP;
+
+    // ACT
+    const position = order.indexOf("film");
+
+    // ASSERT
+    expect(position).toBe(1);
+    expect(film?.video.desktop).toMatch(/^\/film\/xchair-barbearia-1080\.mp4$/);
+    expect(film?.portrait?.video).toMatch(/^\/film\/xchair-barbearia-vertical\.mp4$/);
+    expect((film?.portrait?.poster.height ?? 0) / (film?.portrait?.poster.width ?? 1)).toBeCloseTo(16 / 9, 2);
+    expect(film?.note).toMatch(/Completo, que abre em breve/);
+  });
+
+  it("should never put two light sections side by side", () => {
+    // ARRANGE
+    const { order, tones } = BARBERSHOP;
+    const isLight = (key: SectionKey) => tones?.sections[key] === "tile";
+
+    // ACT
+    const neighbours = order.filter((key, i) => isLight(key) && order.slice(i + 1, i + 2).some(isLight));
+
+    // ASSERT
+    expect(order.filter(isLight).length).toBeGreaterThanOrEqual(4);
+    expect(neighbours).toEqual([]);
+  });
+
+  it("should only paint sections the page shows", () => {
+    // ARRANGE
+    const { order, tones } = BARBERSHOP;
+    const painted = Object.keys(tones?.sections ?? {});
+
+    // ACT
+    const strays = painted.filter((key) => !order.some((shown) => shown === key));
+
+    // ASSERT
+    expect(strays).toEqual([]);
+  });
+
+  it("should list the board by plan, with every Completo group under the coming-soon state", () => {
+    // ARRANGE
+    const groups = BARBERSHOP.barberFeatures?.groups ?? [];
+
+    // ACT
+    const states = groups.map((group) => [group.plan, group.comingSoon]);
+    const names = groups.flatMap((group) => group.items.map((item) => item.name));
+
+    // ASSERT
+    expect(states).toEqual([
+      ["Essencial", false],
+      ["Completo", true],
+    ]);
+    expect(names).toContain("Comissão por barbeiro");
+    expect(names).toContain("Aluguel de cadeira");
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it("should promise loyalty, reviews and shop only on the coming-soon plan", () => {
+    // ARRANGE
+    const essencial = collectStrings(BARBERSHOP.plans.cards.essencial.features).join(" ");
+    const completo = collectStrings(BARBERSHOP.plans.cards.completo.features).join(" ");
+
+    // ACT
+    const leaks = ["fidelidade", "depoimentos", "avaliações", "loja", "produtos"].filter((s) => essencial.includes(s));
+
+    // ASSERT
+    expect(leaks).toEqual([]);
+    expect(completo).toMatch(/fidelidade, avaliações e loja/);
+  });
+
+  it("should not promise what the app does not do yet", () => {
+    // ARRANGE — the club is being built and the Pix deposit is planned
+    const text = collectStrings(BARBERSHOP).join(" ");
+
+    // ACT
+    const early = ["Clube de assinatura", "sinal por Pix", "app para instalar no celular vem em breve"].filter((s) => text.includes(s));
+
+    // ASSERT
+    expect(early).toEqual([]);
+  });
+
+  it("should say R$ 2.000 in the pain section and not repeat it as a number", () => {
+    // ARRANGE
+    const { numbers, pain } = BARBERSHOP;
+
+    // ACT
+    const repeated = collectStrings(numbers).filter((s) => s.includes("2.000"));
+
+    // ASSERT
+    expect(pain.stat.value).toBe("~R$ 2.000");
+    expect(repeated).toEqual([]);
   });
 });
-

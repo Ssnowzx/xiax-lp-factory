@@ -143,9 +143,15 @@ node scripts/capture-screens.mjs <url-do-quadro> assets/screens-src [nome…]   
 node scripts/optimize-screens.mjs [recorte…]                                   # recortes em public/screens/
 ```
 
+**Telas da barbearia (v9)** — recortes do app de verdade, em 3x, capturados no projeto do filme:
+
+```bash
+CAPTURES=~/Cursor/xchair-video-barbearia/captures node scripts/barbershop-screens.mjs   # public/screens/central-*.webp
+```
+
 **Estilos da seção de modelos** — a tela de início em cada receita de tema, capturada no próprio app em 2x, fica em
-`assets/screens-src/themes/<id>@2x.png` (nomes e descrições em `themes.json`). Os recortes se chamam `theme-<id>`:
-`node scripts/optimize-screens.mjs theme-navalha theme-rose …`. Os textos de cada estilo ficam no conteúdo da página
+`assets/screens-src/themes/<id>@2x.png` (nomes e descrições em `themes.json`). Os recortes do salão se chamam `theme-<id>`:
+`node scripts/optimize-screens.mjs theme-rose theme-salvia …`. Os textos de cada estilo ficam no conteúdo da página
 (`showcase.themes`).
 
 **Fotos da galeria** — geradas com a direção de arte do Porcelana (prompts em `assets/prompts/gallery-salon.md`),

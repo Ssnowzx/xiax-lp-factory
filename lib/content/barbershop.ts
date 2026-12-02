@@ -1,8 +1,7 @@
 /**
- * The barbershop page (`/`) — change xiax-lp-v5-salon · design D2. Copy moved out of the sections
- * word for word (qa/v5-text-baseline.mjs proves nothing visible changed); its rules come from
- * xiax-lp-v4-xchair: only what the Essencial does today is sold as live, every number is cited,
- * a product fact or a labelled example, and no promise is absolute.
+ * The barbershop page (`/`) — changes xiax-lp-v5-salon (D2) and xiax-lp-v9-barbershop-film. Its rules
+ * come from xiax-lp-v4-xchair: only what the Essencial does today is sold as live, every number is
+ * cited, a product fact or a labelled example, and no promise is absolute.
  */
 import type { PageContent } from "@/lib/content/types";
 
@@ -11,11 +10,29 @@ import { SCREENS } from "@/lib/data/screens";
 import { REMINDER_DAY_BEFORE, SLOT_FREED } from "@/lib/data/whatsapp-messages";
 
 const KEYWORD = "sistema de agendamento para barbearia";
+const SCENE_ALT =
+  "Cadeira de barbeiro de couro caramelo com um celular no assento, mostrando a página da Barbearia Central, diante de uma parede de azulejo verde, ao lado de um poste de barbeiro.";
 const GREETING = "Olá! Tenho uma barbearia e quero conhecer o Xchair.";
 
 export const BARBERSHOP: PageContent = {
   page: "barbershop",
-  order: ["hero", "pain", "steps", "numbers", "waitlist", "cash", "gallery", "showcase", "plans", "faq", "final"],
+  order: ["hero", "film", "pain", "steps", "numbers", "waitlist", "barberFeatures", "cash", "gallery", "showcase", "plans", "faq", "final"],
+  // White tile between the bottle green and the leather, as on the film's set: no two light sections
+  // in a row, and every dark app screen on a light section is its anchor.
+  tones: {
+    sections: {
+      hero: "bottle",
+      film: "bottle",
+      pain: "tile",
+      waitlist: "tile",
+      barberFeatures: "bottle",
+      cash: "tile",
+      showcase: "tile",
+      faq: "tile",
+      final: "bottle",
+    },
+    chrome: "bottle",
+  },
   seo: {
     path: "/",
     title: "Sistema de Agendamento para Barbearia | Xchair",
@@ -43,8 +60,39 @@ export const BARBERSHOP: PageContent = {
       { text: "Lista de espera que oferece a vaga de quem desmarcou" },
       { text: "Página de agendamento com as fotos da sua barbearia" },
     ],
-    desktopScreen: SCREENS.dayAgenda,
-    phoneScreen: SCREENS.barbershopHome,
+    filmLink: "Ver o filme de 1 min 29 s",
+    scene: {
+      desktop: { src: "/hero/barbershop-scene.jpg", width: 2880, height: 1620, alt: SCENE_ALT },
+      mobile: { src: "/hero/barbershop-scene-mobile.jpg", width: 1440, height: 1620, alt: SCENE_ALT },
+    },
+    message: REMINDER_DAY_BEFORE,
+  },
+
+  film: {
+    skin: "tile",
+    kicker: "Veja funcionando",
+    title: "Um dia da sua barbearia, em um minuto e meio.",
+    body: "O cliente marca sozinho, o lembrete sai, a vaga de quem desmarca acha outro dono e o acerto da equipe aparece pronto.",
+    video: { desktop: "/film/xchair-barbearia-1080.mp4", mobile: "/film/xchair-barbearia-720.mp4" },
+    poster: {
+      src: "/film/xchair-barbearia-cover.jpg",
+      width: 2400,
+      height: 1350,
+      alt: "Cadeira de barbeiro vermelha com um celular no assento, mostrando a página da Barbearia Central, diante de uma parede de azulejo branco, ao lado de um poste de barbeiro.",
+    },
+    portrait: {
+      video: "/film/xchair-barbearia-vertical.mp4",
+      poster: {
+        src: "/film/xchair-barbearia-cover-vertical.jpg",
+        width: 1080,
+        height: 1920,
+        alt: "Cadeira de barbeiro vermelha com um celular no assento, mostrando a página da Barbearia Central, diante de uma parede de azulejo branco.",
+      },
+    },
+    duration: "1 min 29 s",
+    description:
+      "O filme não tem narração, só música. Começa com uma cadeira de barbeiro vazia girando enquanto as horas passam e com as mensagens que chegam quando o barbeiro está com a tesoura na mão. Depois a barbearia acende e mostra o cliente marcando corte e barba com o Diego para sábado às 15:00, as mensagens de confirmação e lembrete no WhatsApp, a agenda da equipe, a vaga de quem desmarcou indo para a lista de espera, o repetir em um toque e o cartão fidelidade, a comanda dividida entre Pix e cartão, a comissão e o aluguel de cadeira, o faturamento do mês, o que precisa de atenção e os quatro estilos da página.",
+    note: "O filme mostra o plano Completo, que abre em breve. Telas reais do Xchair, com dados de exemplo.",
   },
 
   pain: {
@@ -66,29 +114,29 @@ export const BARBERSHOP: PageContent = {
       {
         lead: "O cliente marca sozinho",
         rest: " na página da sua barbearia, a qualquer hora — sem te chamar no WhatsApp.",
-        // 15h00, picked, on the time choice.
+        // 15:00, picked, on the time choice.
         visual: {
           kind: "booking",
-          screen: SCREENS.stepTimeChoice,
+          screen: SCREENS.centralStepTime,
           fade: "none",
-          ring: { left: "27.4%", top: "61%", width: "22.2%", height: "12.6%" },
+          ring: { left: "26.6%", top: "51.8%", width: "23.4%", height: "14.2%" },
         },
       },
       {
         lead: "Cai direto na agenda do dia",
-        rest: " — com o encaixe, a hora atual marcada e o horário livre em destaque.",
-        // the free slot with its waiting list, on the day agenda.
+        rest: " — com o serviço, o horário e o nome de quem vem, sem você anotar nada.",
+        // the booking just made, on Saturday's agenda.
         visual: {
           kind: "agenda",
-          screen: SCREENS.stepDayAgenda,
+          screen: SCREENS.centralStepAgenda,
           fade: "both",
-          ring: { left: "57.4%", top: "65.5%", width: "42.2%", height: "17.6%" },
+          ring: { left: "19%", top: "61.6%", width: "76.6%", height: "24.6%" },
         },
       },
       {
         lead: "Confirmação e lembretes saem sozinhos",
         rest: " no WhatsApp: na hora de marcar, na véspera e cerca de 2h antes.",
-        visual: { kind: "reminder", screen: SCREENS.stepConfirmed, fade: "bottom", message: REMINDER_DAY_BEFORE },
+        visual: { kind: "reminder", screen: SCREENS.centralStepConfirmed, fade: "bottom", message: REMINDER_DAY_BEFORE },
       },
     ],
     footnote: "Pensado para a rotina da barbearia: corte, barba e combo, do jeito que você já trabalha.",
@@ -106,14 +154,14 @@ export const BARBERSHOP: PageContent = {
         label: "mensagens no WhatsApp por horário: confirmação, véspera e cerca de 2h antes",
         anchor: false,
       },
-      { value: "~R$ 2.000", countTo: 2000, label: "a menos no mês se 1 em cada 4 clientes falta numa casa de R$ 8.000", anchor: false },
+      { value: "24h", countTo: 24, label: "a sua página aceita agendamento, até com a barbearia fechada", anchor: false },
     ],
     source: {
       before: "Fonte do 25%:",
       label: "Robotham et al., BMJ Open, 2016",
       href: "https://pubmed.ncbi.nlm.nih.gov/27798006/",
       after:
-        ", revisão de estudos em clínicas; mais de um lembrete funcionou melhor que um só. R$ 2.000 é um exemplo: 1 cliente em cada 4 faltando numa casa de R$ 8.000.",
+        ", revisão de estudos em clínicas; mais de um lembrete funcionou melhor que um só.",
     },
   },
 
@@ -126,26 +174,60 @@ export const BARBERSHOP: PageContent = {
       "A vaga vira uma oferta no WhatsApp para o próximo da fila, com prazo para aceitar.",
       "Ele aceita pelo site e a vaga é dele. Passou o prazo, a oferta vai para o seguinte.",
     ],
-    screen: SCREENS.attentionToday,
+    screen: SCREENS.centralWaitlist,
     message: SLOT_FREED,
+  },
+
+  barberFeatures: {
+    kicker: "Feito para barbearia",
+    title: "Do encaixe ao acerto da equipe.",
+    body: "Tudo o que está na tabela já funciona no app. Cada grupo mostra o plano em que vem.",
+    groups: [
+      {
+        plan: "Essencial",
+        comingSoon: false,
+        items: [
+          { name: "Encaixe na agenda", value: "na hora", text: "Chegou gente fora de hora? Você encaixa, e a agenda avisa se o horário já está ocupado." },
+          { name: "Ficha do cliente", value: "com histórico", text: "O que ele fez, quando e com quem, na mão antes de ele sentar." },
+          { name: "Folga e feriado", value: "sai do site", text: "Marcou a folga, o site para de oferecer aqueles horários." },
+          { name: "Meta do mês", value: "todo dia", text: "Quanto entrou, quanto já está agendado e quanto falta." },
+        ],
+      },
+      {
+        plan: "Completo",
+        comingSoon: true,
+        items: [
+          { name: "Comissão por barbeiro", value: "pronta", text: "A parte de cada um sai calculada por atendimento, com o valor cobrado e a regra." },
+          { name: "Aluguel de cadeira", value: "valor fixo", text: "Quem aluga entra com o valor por semana ou por mês, separado da comissão." },
+          { name: "Comanda dividida", value: "Pix + cartão", text: "Um pedaço no Pix, outro no cartão, com a taxa e o líquido na hora." },
+          { name: "Baixa no estoque", value: "sozinho", text: "O material do serviço sai do estoque quando a comanda fecha." },
+          { name: "Caixa do dia", value: "conferido", text: "Sangria, contagem e fechamento com a diferença à vista." },
+          { name: "Cliente que sumiu", value: "um toque", text: "O relatório mostra quem passou do tempo de voltar, com o botão para chamar." },
+        ],
+      },
+    ],
+    screens: [SCREENS.centralCommission, SCREENS.centralRent, SCREENS.centralTicket],
+    note: "O Completo abre em breve. Telas reais do Xchair, com dados de exemplo.",
   },
 
   cash: {
     kicker: "Caixa",
     title: "Quanto entrou no mês. Sem caderno.",
-    body: "Nada de fazer conta no fim do dia: o caixa do Xchair mostra o que entrou de verdade, já sem a taxa do cartão.",
+    body: "Nada de fazer conta no fim do dia: o caixa do Xchair mostra o que entrou de verdade, já sem a taxa do cartão, e em quanto o mês fecha com o que já está agendado.",
     features: [
       "Cada atendimento entra com a taxa da maquininha já descontada",
       "Meta do mês e o resultado andando todo dia",
       "Extrato em CSV para o contador",
     ],
-    screen: SCREENS.monthResults,
+    screen: SCREENS.centralGoal,
+    frame: "card",
   },
 
   gallery: {
     title: "Barbearia de verdade. Agenda à altura.",
     body: "Enquanto você corta, o cliente marca pelo celular e a confirmação e os lembretes saem sozinhos no WhatsApp. Ninguém larga a tesoura pra responder mensagem.",
     slots: GALLERY_SLOTS,
+    phonePairs: true,
   },
 
   showcase: {
@@ -158,7 +240,7 @@ export const BARBERSHOP: PageContent = {
       "Serviços com preço e duração",
       "O próximo horário livre na capa",
       "Área do cliente com o próximo horário, o histórico e “repetir o último serviço”",
-      "Cartão fidelidade digital: a cada tantos cortes, um benefício",
+      "Instala na tela inicial do celular, direto pelo navegador",
     ],
     // The barbershop looks the owner switches between in the panel (Configurações › Aparência),
     // all live today. Shown so the owner knows the page can change, never as a pick-one-here.
@@ -194,7 +276,7 @@ export const BARBERSHOP: PageContent = {
 
   plans: {
     title: "Comece pelo Essencial.",
-    body: "É o plano que já está no ar: agenda, WhatsApp automático, lista de espera e caixa, para 1 profissional. O Completo e o Signature usam o mesmo sistema, com mais funções, e estão em construção.",
+    body: "É o plano que já está no ar: agenda, WhatsApp automático, lista de espera e caixa, para 1 profissional. O Completo, com a equipe e o acerto da casa, já funciona no app e abre em breve. O Signature está em construção.",
     featured: "essencial",
     cards: {
       essencial: {
@@ -204,10 +286,9 @@ export const BARBERSHOP: PageContent = {
           "Lista de espera: a vaga de quem desmarca vira oferta para o próximo da fila",
           "Sua página de agendamento, com suas fotos, serviços, preços e o próximo horário livre",
           "Agenda do dia com encaixe e o painel “Precisa de atenção hoje”",
-          "Área do cliente, ficha com histórico e cartão fidelidade",
+          "Área do cliente e ficha com histórico",
           "Caixa com a taxa da maquininha já descontada, meta e resultado do mês, extrato em CSV",
-          "Vitrine de depoimentos e de produtos",
-          "No navegador do celular e do computador",
+          "No navegador do celular e do computador, e instalável na tela inicial",
         ],
       },
       completo: {
@@ -219,7 +300,8 @@ export const BARBERSHOP: PageContent = {
           "Caixa do dia com sangria e fechamento conferido",
           "Contas a pagar e a receber, cartão a receber por parcela, fluxo de caixa e lucro por serviço",
           "Estoque com custo, permissões por função e metas por profissional",
-          "Clube de assinatura e sinal por Pix",
+          "Cartão fidelidade, avaliações e loja na página da barbearia",
+          "Relatórios: quanto rende cada atendimento, onde a agenda fica vazia e quem parou de voltar",
         ],
       },
       signature: {
@@ -267,7 +349,7 @@ export const BARBERSHOP: PageContent = {
         id: "celular",
         question: "Funciona no celular?",
         answer:
-          "Sim. A página da sua barbearia e o seu painel abrem no navegador do celular e do computador, sem instalar nada. O app para instalar no celular vem em breve.",
+          "Sim. A página da sua barbearia e o seu painel abrem no navegador do celular e do computador, sem instalar nada. Quem quiser pode instalar na tela inicial, direto pelo navegador, e abrir como um app. O app nas lojas vem depois.",
       },
     ],
   },

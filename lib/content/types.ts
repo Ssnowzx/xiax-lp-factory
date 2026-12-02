@@ -98,13 +98,18 @@ interface HeroCopy {
   title: RichText;
   body: string;
   checklist: readonly ChecklistItem[];
-  /** Client's screen, in the phone in front of the main picture. */
-  phoneScreen: Screen;
+  /** Quiet link to the film, under the button. */
+  filmLink?: string;
 }
 
-/** The barbershop hero: the owner's panel in a computer window, the phone in front of it. */
-export interface ScreensHeroContent extends HeroCopy {
-  desktopScreen: Screen;
+/**
+ * The barbershop hero (change xiax-lp-v9-barbershop-film): the film's set, with the shop's page on a
+ * phone standing on the barber chair. The desktop cut fills the section behind the copy; the phone
+ * cut follows the copy. `message` is the reminder the client gets, over the picture.
+ */
+export interface SceneHeroContent extends HeroCopy {
+  scene: { desktop: PagePhoto; mobile: PagePhoto };
+  message: WhatsAppExample;
 }
 
 /**
@@ -112,20 +117,26 @@ export interface ScreensHeroContent extends HeroCopy {
  * phone in front of it and the WhatsApp reminder the client gets, floating at its edge.
  */
 export interface PhotoHeroContent extends HeroCopy {
+  /** Client's screen, in the phone in front of the photo. */
+  phoneScreen: Screen;
   photo: PagePhoto;
   message: WhatsAppExample;
 }
 
-export type HeroContent = ScreensHeroContent | PhotoHeroContent;
+export type HeroContent = SceneHeroContent | PhotoHeroContent;
 
-/** The product film (salon page only, change xiax-lp-v8-salon-film): plays only when asked. */
+/** The product film (change xiax-lp-v8-salon-film): plays only when asked. */
 export interface FilmContent {
+  /** Colours of the cover, its button and the ledge under it (components/sections/filme.tsx). */
+  skin: "rose" | "tile";
   kicker: string;
   title: string;
   body: string;
   /** Files served from /public: a phone never downloads the large one. */
   video: { desktop: string; mobile: string };
   poster: PagePhoto;
+  /** Upright version: below 768 px it replaces both the cover and the video. */
+  portrait?: { video: string; poster: PagePhoto };
   /** Length as the button shows it ("1 min 21 s"). */
   duration: string;
   /** What the film shows, for who cannot watch it. */
@@ -211,18 +222,50 @@ export interface SalonFeaturesContent {
   note: string;
 }
 
+/** One line of the barbershop board. */
+export interface BarberFeature {
+  name: string;
+  /** What stands where the price would be ("Pix + cartão"). */
+  value: string;
+  text: string;
+}
+
+/** The lines of the board one plan brings. */
+export interface BarberFeatureGroup {
+  plan: string;
+  /** Shows the "Em breve" badge next to the plan. */
+  comingSoon: boolean;
+  items: readonly BarberFeature[];
+}
+
+/** "Feito para barbearia" (barbershop page only): a price board grouped by the plan that brings each line. */
+export interface BarberFeaturesContent {
+  kicker: string;
+  title: string;
+  body: string;
+  groups: readonly BarberFeatureGroup[];
+  /** Cuts of the app shown beside the board. */
+  screens: readonly Screen[];
+  /** The honest line under the board. */
+  note: string;
+}
+
 export interface CashContent {
   kicker: string;
   title: string;
   body: string;
   features: readonly string[];
   screen: Screen;
+  /** `window` (default): the owner's panel in a computer window. `card`: a cut of the app on its own. */
+  frame?: "window" | "card";
 }
 
 export interface GalleryContent {
   title: string;
   body: string;
   slots: readonly GallerySlot[];
+  /** On a phone the satellites go two by two under the feature, instead of one long column. */
+  phonePairs?: boolean;
 }
 
 /** One look of the booking page, as the app wears it. */
@@ -294,7 +337,7 @@ export interface FinalContent {
   nextSteps: readonly NextStepContent[];
 }
 
-/** The page's blocks, by section. `film` and `salonFeatures` exist only on the salon page. */
+/** The page's blocks, by section. `salonFeatures` and `barberFeatures` belong to one page each. */
 export interface SectionBlocks {
   hero: HeroContent;
   film?: FilmContent;
@@ -303,6 +346,7 @@ export interface SectionBlocks {
   numbers: NumbersContent;
   waitlist: WaitlistContent;
   salonFeatures?: SalonFeaturesContent;
+  barberFeatures?: BarberFeaturesContent;
   cash: CashContent;
   gallery: GalleryContent;
   showcase: ShowcaseContent;
@@ -313,22 +357,24 @@ export interface SectionBlocks {
 
 export type SectionKey = keyof SectionBlocks;
 
+/** Palettes a section can wear over the page's theme (styles/tokens.css). */
+export type ToneName = "porcelain-night" | "tile" | "bottle";
+
 /**
- * The page's night sections (change xiax-lp-v7-salon-night): painted with the `porcelain-night`
- * tokens, plum with blush, between the light ones. `chrome` puts the header, the footer and the
- * phone's CTA bar on the night palette too.
+ * Sections painted with another palette than the page's (changes xiax-lp-v7-salon-night and
+ * xiax-lp-v9-barbershop-film). `chrome` paints the header, the footer and the phone's CTA bar.
  */
-export interface NightContent {
-  sections: readonly SectionKey[];
-  chrome: boolean;
+export interface PageTones {
+  sections: Partial<Record<SectionKey, ToneName>>;
+  chrome?: ToneName;
 }
 
 export interface PageContent extends SectionBlocks {
   page: PageId;
   /** Funnel order of the sections on this page. */
   order: readonly SectionKey[];
-  /** Night sections; a page without them keeps one theme throughout. */
-  night?: NightContent;
+  /** Painted sections; a page without them keeps one theme throughout. */
+  tones?: PageTones;
   seo: SeoContent;
   whatsapp: WhatsAppContent;
 }

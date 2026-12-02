@@ -246,3 +246,52 @@ describe("Porcelana night tokens (styles/tokens.css)", () => {
     expect(failing).toEqual([]);
   });
 });
+
+describe.each([
+  // The white tile wall of the barbershop page (change xiax-lp-v9-barbershop-film).
+  ["tile", { r: 238, g: 240, b: 236 }, { r: 158, g: 27, b: 20 }],
+  // The bottle-green wall: hero, film, board and closing call.
+  ["bottle", { r: 12, g: 32, b: 25 }, { r: 224, g: 178, b: 94 }],
+])("Barbershop %s tokens (styles/tokens.css)", (theme, base, accent) => {
+  const tokens = themeColors(TOKENS, theme);
+  const ratioOf = (text: string, background: string) => {
+    const [fg, bg] = [tokens[text], tokens[background]];
+    if (!fg || !bg) throw new Error(`missing ${theme} token: ${fg ? background : text}`);
+    return contrastRatio(fg, bg);
+  };
+  const SURFACES = ["base", "surface", "surface-raised", "grout"];
+
+  it("should use the colours of the film", () => {
+    // ARRANGE
+    const expected = { base, accent };
+
+    // ACT
+    const actual = { base: tokens.base, accent: tokens.accent };
+
+    // ASSERT
+    expect(actual).toEqual(expected);
+  });
+
+  it("should keep every text colour at 4.5:1 or more on every surface and on the grout lines", () => {
+    // ARRANGE
+    const pairs = ["ink", "ink-muted", "ink-subtle", "accent"].flatMap((text) => SURFACES.map((bg) => [text, bg] as const));
+
+    // ACT
+    const failing = pairs.filter(([text, bg]) => ratioOf(text, bg) < 4.5);
+
+    // ASSERT
+    expect(failing).toEqual([]);
+  });
+
+  it("should keep the button text at 4.5:1 or more on the accent and outlines at 3:1 or more", () => {
+    // ARRANGE
+    const outlines = ["base", "surface", "surface-raised"];
+
+    // ACT
+    const failing = outlines.filter((bg) => ratioOf("line-strong", bg) < 3);
+
+    // ASSERT
+    expect(ratioOf("accent-ink", "accent")).toBeGreaterThanOrEqual(4.5);
+    expect(failing).toEqual([]);
+  });
+});

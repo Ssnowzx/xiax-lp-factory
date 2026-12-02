@@ -349,6 +349,92 @@
 }
 
 /* =============================================================================
+   BARBERSHOP WALLS (change xiax-lp-v9-barbershop-film) — the two walls of the film's set, worn by
+   sections of the barbershop page over its leather (components/landing/landing-page.tsx). Only
+   colours and shadows change; fonts, radii and case stay the dark theme's. `--grout` is the line
+   between the tiles drawn by app/globals.css, the worst ground a text can fall on.
+   ============================================================================= */
+[data-theme="tile"] {
+  color-scheme: light;
+
+  --base: 238 240 236;            /* #EEF0EC white tile */
+  --grout: 222 225 219;           /* #DEE1DB */
+  --surface: 255 255 255;
+  --surface-raised: 250 250 247;  /* #FAFAF7 */
+  --overlay: 23 19 15;            /* used with alpha */
+
+  --ink: 23 19 15;                /* #17130F · 13.9–18.5:1 */
+  --ink-muted: 70 63 54;          /* #463F36 · 7.8–10.4:1 */
+  --ink-subtle: 95 87 76;         /* #5F574C · 5.3–7.0:1 */
+
+  --line: 214 217 209;            /* #D6D9D1 · decorative divider */
+  --line-strong: 128 120 108;     /* #80786C · control outline, 3.8–4.4:1 */
+
+  --accent: 158 27 20;            /* #9E1B14 barber-pole red · 6.2–8.2:1 as text */
+  --accent-ink: 255 247 240;      /* #FFF7F0 */
+  --accent-quiet: 158 27 20;
+
+  --success: 27 109 68;           /* #1B6D44 */
+  --success-ink: 255 255 255;
+  --warning: 122 83 0;            /* #7A5300 */
+  --warning-ink: 255 255 255;
+  --danger: 168 50 20;            /* #A83214 */
+  --danger-ink: 255 255 255;
+  --info: 31 92 136;              /* #1F5C88 */
+  --info-ink: 255 255 255;
+
+  --shadow-e1: 0 1px 2px rgb(23 19 15 / 0.10);
+  --shadow-e2: 0 2px 6px rgb(23 19 15 / 0.12);
+  --shadow-e3: 0 10px 24px -6px rgb(23 19 15 / 0.22);
+  --shadow-e4: 0 18px 40px -10px rgb(23 19 15 / 0.28);
+  --shadow-e5: 0 30px 64px -14px rgb(23 19 15 / 0.34);
+}
+
+[data-theme="bottle"] {
+  color-scheme: dark;
+
+  --base: 12 32 25;               /* #0C2019 bottle green */
+  --grout: 18 43 34;              /* #122B22 */
+  --surface: 15 39 31;            /* #0F271F */
+  --surface-raised: 21 49 39;     /* #153127 */
+  --overlay: 4 12 9;              /* used with alpha */
+
+  --ink: 245 238 226;             /* #F5EEE2 · 11.9–14.8:1 */
+  --ink-muted: 205 211 198;       /* #CDD3C6 · 9.0–11.2:1 */
+  --ink-subtle: 160 174 161;      /* #A0AEA1 · 5.9–7.4:1 */
+
+  --line: 36 66 54;               /* #244236 · decorative divider */
+  --line-strong: 104 138 121;     /* #688A79 · control outline, 3.7–4.5:1 */
+
+  --accent: 224 178 94;           /* #E0B25E polished brass · 7.1–8.8:1 as text */
+  --accent-ink: 12 32 25;
+  --accent-quiet: 224 178 94;
+
+  --success: 123 196 127;         /* #7BC47F */
+  --success-ink: 12 32 25;
+  --warning: 232 184 75;          /* #E8B84B */
+  --warning-ink: 12 32 25;
+  --danger: 232 136 107;          /* #E8886B */
+  --danger-ink: 12 32 25;
+  --info: 127 178 217;            /* #7FB2D9 */
+  --info-ink: 12 32 25;
+
+  --shadow-e1: 0 1px 2px rgb(2 9 6 / 0.40);
+  --shadow-e2: 0 2px 6px rgb(2 9 6 / 0.45);
+  --shadow-e3: 0 10px 24px -6px rgb(2 9 6 / 0.55);
+  --shadow-e4: 0 18px 40px -10px rgb(2 9 6 / 0.62);
+  --shadow-e5: 0 30px 64px -14px rgb(2 9 6 / 0.70);
+}
+
+/* Phone rhythm of the barbershop page (owner, 2026-12-02: "pensando no celular"): 64 px between
+   sections instead of 110. The salon keeps its own. */
+@media (max-width: 767px) {
+  [data-theme="dark"] {
+    --space-section: 64px;
+  }
+}
+
+/* =============================================================================
    PROVA DE CONTRASTE (WCAG 2.2 AA) — validada em código, ambos os temas.
    Texto ≥4.5:1 · UI/texto-grande/foco ≥3:1.  ✅ = passa.
    DARK  : ink 16.2 · ink-muted 9.5 · ink-subtle 5.9 · accent(texto) 8.2 ·

@@ -3,7 +3,7 @@ import type { CashContent } from "@/lib/content/types";
 import { Section } from "@/components/ui/section";
 import { Kicker } from "@/components/ui/kicker";
 import { ChkList, Chk } from "@/components/ui/chk";
-import { BrowserFrame } from "@/components/ui/device-frame";
+import { BrowserFrame, ScreenCrop } from "@/components/ui/device-frame";
 import { Reveal } from "@/components/motion/reveal";
 import { SCREENS_NOTE } from "@/lib/content/shared";
 
@@ -12,6 +12,7 @@ import { SCREENS_NOTE } from "@/lib/content/shared";
 // goal and result, CSV for the accountant. The screen is cut to the month chart: the rest of
 // the reports screen (team commission, subscription club, occupancy) is not live yet.
 export function Caixa({ content }: { content: CashContent }) {
+  const Frame = content.frame === "card" ? ScreenCrop : BrowserFrame;
   return (
     <Section id="caixa">
       <div className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
@@ -35,7 +36,7 @@ export function Caixa({ content }: { content: CashContent }) {
         </div>
 
         <Reveal className="md:col-span-7">
-          <BrowserFrame screen={content.screen} sizes="(min-width: 1024px) 680px, (min-width: 768px) 56vw, 86vw" />
+          <Frame screen={content.screen} sizes="(min-width: 1024px) 680px, (min-width: 768px) 56vw, 86vw" />
           <p className="mt-4 text-right fine-print font-mono text-label uppercase leading-normal tracking-label text-ink-subtle">
             {SCREENS_NOTE}
           </p>

@@ -9,8 +9,8 @@ import { SITE } from "@/lib/site";
 // xiax-lp-v4-xchair: no "Entrar" here — each barbershop's panel lives at its own address.
 export function Header() {
   return (
-    <header className="sticky top-0 z-nav h-header-h border-b border-line bg-base/90 backdrop-blur">
-      <div className="mx-auto flex h-full max-w-content items-center justify-between px-gutter">
+    <header className="sticky top-0 z-nav h-header-h border-b border-line bg-base/90 px-gutter backdrop-blur">
+      <div className="mx-auto flex h-full max-w-content items-center justify-between">
         <a
           href="#hero"
           className="font-display text-title type-display text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
