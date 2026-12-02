@@ -118,6 +118,22 @@ export interface PhotoHeroContent extends HeroCopy {
 
 export type HeroContent = ScreensHeroContent | PhotoHeroContent;
 
+/** The product film (salon page only, change xiax-lp-v8-salon-film): plays only when asked. */
+export interface FilmContent {
+  kicker: string;
+  title: string;
+  body: string;
+  /** Files served from /public: a phone never downloads the large one. */
+  video: { desktop: string; mobile: string };
+  poster: PagePhoto;
+  /** Length as the button shows it ("1 min 21 s"). */
+  duration: string;
+  /** What the film shows, for who cannot watch it. */
+  description: string;
+  /** The honest line under the film: which plan it shows and that the data is an example. */
+  note: string;
+}
+
 export interface PainContent {
   stat: StatContent;
   kicker: string;
@@ -278,9 +294,10 @@ export interface FinalContent {
   nextSteps: readonly NextStepContent[];
 }
 
-/** The page's blocks, by section. `salonFeatures` exists only on the salon page. */
+/** The page's blocks, by section. `film` and `salonFeatures` exist only on the salon page. */
 export interface SectionBlocks {
   hero: HeroContent;
+  film?: FilmContent;
   pain: PainContent;
   steps: StepsContent;
   numbers: NumbersContent;

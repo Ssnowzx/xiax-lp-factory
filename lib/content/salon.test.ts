@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { SectionKey } from "@/lib/content/types";
+import type { SalonFeatureId, SectionKey } from "@/lib/content/types";
 
 import { SALON } from "@/lib/content/salon";
 import { SALON_FEATURES, featureIdsIn } from "@/lib/content/salon-features";
@@ -9,6 +9,7 @@ import { PLANS } from "@/lib/data/plans";
 
 const SALON_FUNNEL: readonly SectionKey[] = [
   "hero",
+  "film",
   "pain",
   "steps",
   "numbers",
@@ -26,11 +27,22 @@ const SALON_FUNNEL: readonly SectionKey[] = [
 const BARBERSHOP_WORDS = /barbear|barbeir|\bbarbas?\b|navalha/i;
 /** Promises the page never makes (spec salon-landing · "Nada inventado"). */
 const FORBIDDEN = /teste grátis|14 dias|sem cartão|zero falta|nunca mais|depoimento/i;
-/** Plain-text names of features still being built: they must be cited through the registry. */
-const COMING_FEATURE_WORDS = /pausa|anamnese|pacotes? de sess|ficha técnica|salas e equipamentos|salão-parceiro|várias profissionais na mesma/i;
+/**
+ * Plain-text names of the salon features: while one is `coming` it must be cited through the
+ * registry, so it carries its badge. Once it is available, plain copy may name it.
+ */
+const FEATURE_WORDS: Partial<Record<SalonFeatureId, RegExp>> = {
+  pauseTime: /pausa/i,
+  anamnesis: /anamnese/i,
+  sessionPackages: /pacotes? de sess/i,
+  technicalRecord: /ficha técnica/i,
+  roomsAndEquipment: /salas e equipamentos/i,
+  commissionAndPartner: /salão-parceiro/i,
+  multiProfessionalVisit: /várias profissionais na mesma/i,
+};
 
 describe("salon content", () => {
-  it("should list the 12 sections in the salon funnel order", () => {
+  it("should list the 13 sections in the salon funnel order", () => {
     // ARRANGE
     const expected = SALON_FUNNEL;
 
@@ -134,6 +146,81 @@ describe("salon content", () => {
     expect(text).toMatch(/1 profissional/);
   });
 
+  it("should say the film shows the Completo, that it is coming and that the data is an example", () => {
+    // ARRANGE
+    const film = SALON.film;
+
+    // ACT
+    const note = film?.note ?? "";
+
+    // ASSERT
+    expect(note).toMatch(/Completo/);
+    expect(note).toMatch(/em breve/i);
+    expect(note).toMatch(/dados de exemplo/);
+  });
+
+  it("should give the film a poster, two sizes of file and a written description", () => {
+    // ARRANGE
+    const film = SALON.film;
+
+    // ACT
+    const files = [film?.video.desktop, film?.video.mobile, film?.poster.src];
+
+    // ASSERT
+    expect(files).toEqual(["/film/xchair-salao-1080.mp4", "/film/xchair-salao-720.mp4", "/film/xchair-salao-poster.jpg"]);
+    expect(film?.poster.alt.length).toBeGreaterThan(40);
+    expect(film?.description.length).toBeGreaterThan(120);
+  });
+
+  it("should not call the Completo features under construction anymore", () => {
+    // ARRANGE
+    const texts = [SALON.salonFeatures?.body, SALON.salonFeatures?.note, SALON.plans.body];
+
+    // ACT
+    const stale = texts.filter((text) => /Completo[^.]*em construção|está ganhando|ainda não estão no app/.test(text ?? ""));
+
+    // ASSERT
+    expect(stale).toEqual([]);
+  });
+
+  it("should answer that the agenda understands the chemistry's pause", () => {
+    // ARRANGE
+    const answer = SALON.faq.items.find((item) => item.id === "pausa")?.answer;
+
+    // ACT
+    const text = collectStrings(answer).join(" ");
+
+    // ASSERT
+    expect(text).toMatch(/^Entende/);
+    expect(text).toMatch(/Completo/);
+    expect(text).toMatch(/em breve/i);
+  });
+
+  it("should say the site installs on the phone's home screen without a store", () => {
+    // ARRANGE
+    const answer = SALON.faq.items.find((item) => item.id === "celular")?.answer;
+
+    // ACT
+    const text = collectStrings(answer).join(" ");
+
+    // ASSERT
+    expect(text).toMatch(/tela inicial/);
+    expect(text).toMatch(/lojas/);
+  });
+
+  it("should sell the loyalty card only in the Completo, as the app does", () => {
+    // ARRANGE — the app's catalog gives `loyalty` to the Completo and above (plan-tiers D5)
+    const { essencial, completo } = SALON.plans.cards;
+
+    // ACT
+    const inEssencial = collectStrings(essencial.features).filter((text) => /fidelidade/i.test(text));
+    const inCompleto = collectStrings(completo.features).filter((text) => /fidelidade/i.test(text));
+
+    // ASSERT
+    expect(inEssencial).toEqual([]);
+    expect(inCompleto).toHaveLength(1);
+  });
+
   it("should make none of the forbidden promises", () => {
     // ARRANGE
     const strings = collectStrings(SALON);
@@ -160,9 +247,10 @@ describe("salon content", () => {
     // ARRANGE
     const { faq, ...rest } = SALON;
     const answers = faq.items.map((item) => item.answer);
+    const coming = Object.entries(FEATURE_WORDS).filter(([id]) => Object.entries(SALON_FEATURES).some(([key, feature]) => key === id && feature.status === "coming"));
 
     // ACT
-    const loose = [...plainStrings(rest), ...plainStrings(answers)].filter((text) => COMING_FEATURE_WORDS.test(text));
+    const loose = [...plainStrings(rest), ...plainStrings(answers)].filter((text) => coming.some(([, words]) => words.test(text)));
 
     // ASSERT
     expect(loose).toEqual([]);

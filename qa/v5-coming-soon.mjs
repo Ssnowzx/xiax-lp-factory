@@ -8,8 +8,8 @@ import { chromium } from "playwright";
 
 import { URL, WIDTHS, eachFaqAnswer, openAt } from "./lib/page-walk.mjs";
 
-/** Features being built (lib/content/salon-features.ts): each must appear on the page. */
-const COMING = ["pauseTime", "multiProfessionalVisit", "roomsAndEquipment", "technicalRecord", "sessionPackages", "anamnesis", "commissionAndPartner", "salonCatalog"];
+/** Features being built (lib/content/salon-features.ts): each must appear on the page. None since 2026-12-02. */
+const COMING = [];
 
 async function audit(page, selector = "[data-feature]") {
   return page.$$eval(selector, (nodes) =>
