@@ -167,8 +167,10 @@ describe("salon content", () => {
     const files = [film?.video.desktop, film?.video.mobile, film?.poster.src];
 
     // ASSERT
-    expect(files).toEqual(["/film/xchair-salao-1080.mp4", "/film/xchair-salao-720.mp4", "/film/xchair-salao-poster.jpg"]);
+    expect(files).toEqual(["/film/xchair-salao-1080.mp4", "/film/xchair-salao-720.mp4", "/film/xchair-salao-cover.jpg"]);
     expect(film?.poster.alt.length).toBeGreaterThan(40);
+    // Twice the widest the film is shown (1200 px), so the cover stays sharp on a retina screen
+    expect(film?.poster.width).toBeGreaterThanOrEqual(2400);
     expect(film?.description.length).toBeGreaterThan(120);
   });
 
@@ -314,9 +316,9 @@ describe("salon content", () => {
     expect(pointsToPanel).toBe(true);
   });
 
-  it("should put the hero, gallery, plans and closing call on the night palette, with the page chrome", () => {
+  it("should put the hero, film, gallery, plans and closing call on the night palette, with the page chrome", () => {
     // ARRANGE — owner, 2026-12-01: the all-ivory page did not hold the eye next to the dark barbershop
-    const expected = { sections: ["hero", "gallery", "plans", "final"], chrome: true };
+    const expected = { sections: ["hero", "film", "gallery", "plans", "final"], chrome: true };
 
     // ACT
     const night = SALON.night;

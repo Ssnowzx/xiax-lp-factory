@@ -223,6 +223,21 @@ html.anim-ready:not(.gsap-live) .reveal-group[data-revealed="true"] .reveal-item
   background-blend-mode: multiply;
 }
 
+/* The film's ledge (change xiax-lp-v8-salon-film, design D4): the pearl page comes up behind the
+   lower part of the film, so the film joins the dark opening to the light page. Same paint as the
+   page body. */
+.film-ledge {
+  color: rgb(var(--ink));
+  background-color: rgb(var(--page-tint));
+  background-image: url("/textures/linen-v1.webp");
+  background-image: image-set(
+    url("/textures/linen-v1.avif") type("image/avif"),
+    url("/textures/linen-v1.webp") type("image/webp")
+  );
+  background-size: 512px 512px;
+  background-blend-mode: multiply;
+}
+
 /* ---- Radix Accordion (FAQ): expand/collapse por altura medida do Radix ----
    Usa --radix-accordion-content-height. Overflow:hidden no Content reserva a caixa;
    gated por anim-ready; reduced-motion neutraliza abaixo. */

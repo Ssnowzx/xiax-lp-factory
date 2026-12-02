@@ -17,7 +17,7 @@ export const SALON: PageContent = {
   page: "salon",
   order: ["hero", "film", "pain", "steps", "numbers", "waitlist", "salonFeatures", "cash", "gallery", "showcase", "plans", "faq", "final"],
   // Plum with blush between the light sections (owner, 2026-12-01: the all-ivory page read "meio feia").
-  night: { sections: ["hero", "gallery", "plans", "final"], chrome: true },
+  night: { sections: ["hero", "film", "gallery", "plans", "final"], chrome: true },
   seo: {
     path: "/salao",
     title: "Sistema de Agendamento para Salão de Beleza | Xchair",
@@ -62,10 +62,10 @@ export const SALON: PageContent = {
     body: "A cliente marca sozinha, o lembrete sai, a vaga de quem desmarca acha outra dona e o dinheiro do mês aparece fechado.",
     video: { desktop: "/film/xchair-salao-1080.mp4", mobile: "/film/xchair-salao-720.mp4" },
     poster: {
-      src: "/film/xchair-salao-poster.jpg",
-      width: 1920,
-      height: 1080,
-      alt: "Celular com a página do Salão Aurora em pé num nicho em arco, com sombra de folhas na parede e esfera e aro dourados ao lado.",
+      src: "/film/xchair-salao-cover.jpg",
+      width: 2400,
+      height: 1350,
+      alt: "Celular com a página do Salão Aurora num nicho em arco cor de vinho, numa parede rosa com sombra de folhas, entre uma esfera e um aro dourados.",
     },
     duration: "1 min 21 s",
     description:

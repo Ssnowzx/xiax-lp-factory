@@ -9,7 +9,7 @@ A página do salão mostra o produto em filme e diz o que o app faz hoje.
 ### Requirement: Filme do produto
 A página do salão SHALL mostrar, logo abaixo do topo, o filme do Xchair com pôster, duração e um botão. O vídeo SHALL NOT
 ser baixado antes do toque. A seção SHALL dizer que o filme mostra o plano Completo, que abre em breve, e que os dados são
-de exemplo, e SHALL trazer uma descrição escrita do filme.
+de exemplo, e SHALL trazer uma descrição escrita do filme. A seção SHALL usar a paleta noite, como o topo.
 
 #### Scenario: Antes do toque
 - **WHEN** a página carrega e a pessoa rola até o fim sem tocar no filme
